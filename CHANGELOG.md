@@ -4,6 +4,9 @@ Accepted changes for the shared instruction library.
 
 ## 2026.12.04
 
+- Record and verify storage-structure and shared product settings changes per
+  target environment in the same task.
+  Migration `2026.12.04.2__record_storage_and_settings_status`.
 - Require explicit approval before changing established contracts, including
   optional API fields, and verify SQL changes against the project's schema.
   Migration `2026.12.04.1__require_contract_approval_and_sql_verification`.
