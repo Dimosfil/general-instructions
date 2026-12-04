@@ -61,8 +61,8 @@ task-relevant modules under `patterns/AGENTS_RUNTIME/`.
   `tools/project-memory/` may hold compact implementation-driving knowledge and
   evidence references, never bulk artifacts or a replacement for source/tests.
 - Before implementation, bug fixes, or refactoring, load modules 04, 06, and 15.
-  Trace the affected scenario, identify its mechanism and contract owner, and
-  correct the cause there. Apply the mandatory code-change gate and follow
+  Trace the mechanism and fix the cause at its contract owner. Apply the mandatory
+  Code-Change Gate (03) for contract approval and SQL checks. Follow
   `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`; align code, tests, docs, and memory.
 - For large modular systems, keep a project-local system map, focused module
   passports, and explicit public contracts. Agree on ownership and integration

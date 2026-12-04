@@ -44,8 +44,8 @@ TODO: describe the product, users, and primary runtime surface.
 - Windows Git must preserve focus and launch without windows. See `05-windows-command-policy.md`.
 - Final: `15-final-review.md`.
 - Before implementation, bug fixes, or refactoring, load modules 04, 06, and 15.
-  Trace the affected scenario, identify its mechanism and contract owner, and
-  correct the cause there. Apply the mandatory code-change gate and follow
+  Trace the mechanism and fix the cause at its contract owner. Apply the mandatory
+  Code-Change Gate (03) for contract approval and SQL checks. Follow
   `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`; align code, tests, docs, and memory.
 - Verify the active project root and target identity before writes. Treat this
   root as the normal filesystem boundary; exact external paths and actions need

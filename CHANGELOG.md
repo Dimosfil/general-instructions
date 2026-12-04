@@ -2,6 +2,12 @@
 
 Accepted changes for the shared instruction library.
 
+## 2026.12.04
+
+- Require explicit approval before changing established contracts, including
+  optional API fields, and verify SQL changes against the project's schema.
+  Migration `2026.12.04.1__require_contract_approval_and_sql_verification`.
+
 ## 2026.11.27
 
 - Require explicit user permission before desktop Computer Use. Keep built-in

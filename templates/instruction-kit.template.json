@@ -1,5 +1,5 @@
 {
-  "instruction_kit_version": "2026.11.27.1",
+  "instruction_kit_version": "2026.12.04.1",
   "source": "https://github.com/Dimosfil/general-instructions.git",
   "installed_at": "TODO",
   "unity_mcp": {
@@ -117,7 +117,7 @@
   ],
   "migration_state": {
     "schema_version": 2,
-    "applied_through": "2026.11.27.1__require_permission_for_desktop_computer_use",
+    "applied_through": "2026.12.04.1__require_contract_approval_and_sql_verification",
     "additional_applied_migrations": [],
     "skipped_migrations": []
   }
