@@ -96,6 +96,14 @@ All paths above are under `patterns/AGENTS_RUNTIME/`. Compatibility indexes
 
 ## Entrypoints
 
+- In this source repository, finish every accepted GI rule change with
+  `gi push` / `ги пуш` immediately after verification, in the same task.
+  Publish only the scoped changes and verify that the upstream contains them
+  before reporting completion. Follow `patterns/GIT_WORKFLOW.md`.
+- If a standalone remote URL lookup is unavailable, confirm the destination
+  from the configured upstream and a successful fetch from that repository.
+  Verify any separate push destination before proceeding. Require a
+  fast-forward push and report the exact step and error if publication fails.
 - Releases: follow `migrations/README.md#release-order`.
 - `README.md`: overview; `INDEX.md`: catalog; `COMMANDS.md`: help.
 - `config/gi-command-routes.json`: routes;
