@@ -2,6 +2,13 @@
 
 Accepted changes for the shared instruction library.
 
+## 2026.12.06
+
+- Check startup updates against the shared instruction source, reject stale
+  cache results after a failed refresh, and report unknown pending migrations
+  when the version cannot be checked.
+  Migration `2026.12.06.1__verify_shared_source_at_startup`.
+
 ## 2026.12.04
 
 - Record and verify storage-structure and shared product settings changes per

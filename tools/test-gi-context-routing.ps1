@@ -379,7 +379,7 @@ try {
     Copy-Item -LiteralPath (Join-Path $repoRoot 'patterns/AGENTS_RUNTIME/03-rule-precedence.md') -Destination (Join-Path $v2.Project 'patterns/AGENTS_RUNTIME/03-rule-precedence.md')
     Copy-Item $updaterTemplate -Destination (Join-Path $v2.Project 'tools/check-instruction-kit-updates.ps1')
     Copy-Item $budgetPath -Destination (Join-Path $v2.Project 'config/gi-context-budgets.json')
-    '{"routes":[{"id":"fixture","aliases":["gi fixture"],"contract":"Update handoff fixture","context_files":[]}]}' |
+    '{"routes":[{"id":"fixture","aliases":["gi fixture"],"contract":"Update handoff fixture","context_files":[]},{"id":"start","aliases":["gi start"],"contract":"Startup fixture","context_files":[]}]}' |
         Set-Content (Join-Path $v2.Project 'config/gi-command-routes.json')
     $v2Metadata = Get-Content $v2Path -Raw | ConvertFrom-Json
     $v2Metadata.update_check | Add-Member -NotePropertyName shared_library_path -NotePropertyValue $v2.Source
@@ -391,6 +391,51 @@ try {
     Assert-Contains $handoff 'Codex trust/CLI/Desktop checks are Codex-only; OpenCode plugin/response-loop checks are OpenCode-only.' 'Context builder lost host applicability.'
     Assert-Contains $handoff "Read accepted applicability contract: $(Join-Path $v2.Source 'migrations/README.md')" 'Historical migrations lack an authoritative applicability contract.'
     Assert-Contains $handoff 'whole batch including later host adapters' 'Handoff can still stop before a later host adapter.'
+
+    $startupSource = New-UpdateFixture -Name 'startup-source' -MetadataJson '{}'
+    $releaseRoot = $startupSource.Source
+    Invoke-FixtureGit -GitArguments @('init', '-q', '-b', 'main') | Out-Null
+    $commitArgs = @('-c', 'user.name=GI fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-qm')
+    Invoke-FixtureGit -GitArguments @('add', '.') | Out-Null
+    Invoke-FixtureGit -GitArguments ($commitArgs + 'accepted source') | Out-Null
+
+    $beforeStartup = [IO.File]::ReadAllText($v2Path)
+    $savedHome = $env:GENERAL_INSTRUCTIONS_HOME
+    $savedCacheRoot = $env:LOCALAPPDATA
+    try {
+        $env:GENERAL_INSTRUCTIONS_HOME = $v2.Project
+        $env:LOCALAPPDATA = Join-Path $testRoot 'startup-cache'
+        $remoteMetadata = $beforeStartup | ConvertFrom-Json
+        $remoteMetadata.update_check.PSObject.Properties.Remove('shared_library_path')
+        $remoteMetadata.update_check | Add-Member -NotePropertyName source_repo -NotePropertyValue $startupSource.Source
+        $remoteMetadata | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $v2Path
+        $startupBuilder = Join-Path $v2.Project 'tools/get-gi-context.ps1'
+        $startupPacket = (& $startupBuilder -CommandText 'gi start' *>&1 | Out-String)
+        Assert-Contains $startupPacket 'installed=2026.09.22.1 available=2026.09.22.2' 'Startup did not use the shared repository when the environment pointed at the consumer.'
+
+        $staleSource = New-UpdateFixture -Name 'stale-environment-source' -MetadataJson '{}'
+        [void](New-Item -ItemType Directory -Path (Join-Path $staleSource.Source 'templates'))
+        Copy-Item $updaterTemplate -Destination (Join-Path $staleSource.Source 'templates')
+        $env:GENERAL_INSTRUCTIONS_HOME = $staleSource.Source
+        [IO.File]::WriteAllText((Join-Path $startupSource.Source 'VERSION.md'), 'Current accepted version: `2026.09.22.3`')
+        [IO.File]::WriteAllText((Join-Path $startupSource.Source 'migrations/2026.09.22.3__new.md'), '# New migration')
+        Invoke-FixtureGit -GitArguments @('add', '.') | Out-Null
+        Invoke-FixtureGit -GitArguments ($commitArgs + 'advance accepted source') | Out-Null
+        $startupPacket = (& $startupBuilder -CommandText 'gi start' *>&1 | Out-String)
+        Assert-Contains $startupPacket 'available=2026.09.22.3' 'Startup did not refresh the existing source cache.'
+        Assert-Contains $startupPacket 'Pending instruction migrations: 2' 'Startup omitted the migration added upstream.'
+
+        Invoke-FixtureGit -GitArguments @('branch', '-m', 'unavailable') | Out-Null
+        $startupFailure = ''
+        try { & $startupBuilder -CommandText 'gi start' *> $null }
+        catch { $startupFailure = $_.Exception.Message }
+        Assert-Contains $startupFailure 'Fetch instruction source main failed' 'Failed fetch was silently replaced by the cached version.'
+        Assert-Contains $startupFailure 'Pending instruction migrations: unknown' 'Startup did not report an unknown count after the failed check.'
+    } finally {
+        $env:GENERAL_INSTRUCTIONS_HOME = $savedHome
+        $env:LOCALAPPDATA = $savedCacheRoot
+        [IO.File]::WriteAllText($v2Path, $beforeStartup)
+    }
 
     foreach ($policyCase in @(
         @{ Name = 'explicit-on'; Json = '{"enabled":true,"auto_apply_pending_migrations":true}'; Expected = 'auto_apply_pending_migrations=true' },
