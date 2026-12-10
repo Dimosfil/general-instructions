@@ -272,7 +272,7 @@ try {
         foreach ($needle in @(
             'update_check.enabled: true',
             'auto_apply_pending_migrations',
-            'Finding a newer version is not a completed startup',
+            'apply them before task-specific work',
             'If the versions are equal',
             'stop the update check without reading'
         )) {

@@ -4,6 +4,9 @@ Accepted changes for the shared instruction library.
 
 ## 2026.12.10
 
+- Condense the routed startup rules while preserving update checks, handoff
+  restore, and host activation requirements.
+  Migration `2026.12.10.2__compact_startup_rules`.
 - Add a short task index to the shared and copied AGENTS entrypoints. Read
   task-relevant sections on demand and reuse context provided by the route or
   hook. Migration `2026.12.10.1__select_context_from_task_index`.

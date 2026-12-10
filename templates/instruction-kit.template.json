@@ -1,5 +1,5 @@
 {
-  "instruction_kit_version": "2026.12.10.1",
+  "instruction_kit_version": "2026.12.10.2",
   "source": "https://github.com/Dimosfil/general-instructions.git",
   "installed_at": "TODO",
   "unity_mcp": {
@@ -117,7 +117,7 @@
   ],
   "migration_state": {
     "schema_version": 2,
-    "applied_through": "2026.12.10.1__select_context_from_task_index",
+    "applied_through": "2026.12.10.2__compact_startup_rules",
     "additional_applied_migrations": [],
     "skipped_migrations": []
   }
