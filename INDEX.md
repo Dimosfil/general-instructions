@@ -322,6 +322,9 @@ Reusable instructions in this repository are grouped by job.
 
 ## Migrations
 
+- [2026.12.10.1 migration](migrations/2026.12.10.1__select_context_from_task_index.md)
+  adds the short task index and removes blanket module preloading.
+
 - [2026.10.25.7 migration](migrations/2026.10.25.7__single_final_response_and_quiet_completion.md):
   one reviewed Markdown result, grouped file inventories and no successful
   hook continuation in Codex or OpenCode.

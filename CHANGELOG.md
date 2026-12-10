@@ -2,6 +2,12 @@
 
 Accepted changes for the shared instruction library.
 
+## 2026.12.10
+
+- Add a short task index to the shared and copied AGENTS entrypoints. Read
+  task-relevant sections on demand and reuse context provided by the route or
+  hook. Migration `2026.12.10.1__select_context_from_task_index`.
+
 ## 2026.12.06
 
 - Check startup updates against the shared instruction source, reject stale

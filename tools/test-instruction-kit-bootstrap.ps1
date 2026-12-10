@@ -232,8 +232,16 @@ try {
         }
         if ($index -ne 2) {
             $entryText = [System.IO.File]::ReadAllText((Join-Path $target "AGENTS.md"))
-            if (-not $entryText.Contains('Before implementation, bug fixes, or refactoring, load modules 04, 06, and 15.')) {
-                throw "Fresh entrypoint does not require the mechanism gate for ordinary implementation."
+            foreach ($needle in @('## Choose Context By Task', 'Choose only the rows relevant to the task',
+                'reuse context already supplied by a hook or route', 'Code-Change Gate',
+                'patterns/ARCHITECTURE_AND_CODE_QUALITY.md', '15-final-review.md')) {
+                if (-not $entryText.Contains($needle)) {
+                    throw "Fresh entrypoint lacks task-based context selection or a required guardrail: $needle"
+                }
+            }
+            if ($entryText.Contains('load modules 04, 06, and 15') -or
+                $entryText.Contains('Broad or unclear work requires')) {
+                throw 'Fresh entrypoint still requires blanket module loading.'
             }
         }
         $mechanismBeforeReinstall = [System.IO.File]::ReadAllText((Join-Path $target $mechanismFiles[0]))
