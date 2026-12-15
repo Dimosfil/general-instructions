@@ -2,6 +2,12 @@
 
 Accepted changes for the shared instruction library.
 
+## 2026.12.15
+
+- Verify the first path before replication and require independent clearance
+  for risky or complex changes. Keep low-impact fixes lightweight.
+  Migration `2026.12.15.1__pilot_and_independent_review`.
+
 ## 2026.12.10
 
 - Condense the routed startup rules while preserving update checks, handoff

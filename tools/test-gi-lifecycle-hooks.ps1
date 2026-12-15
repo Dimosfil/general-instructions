@@ -58,6 +58,7 @@ try {
         $result = Invoke-Hook $service
         $updated = $result.hookSpecificOutput.updatedInput
         Assert-True ($result.hookSpecificOutput.permissionDecision -eq 'allow' -and $updated.prompt.Contains($rules)) 'Service call did not automatically receive mandatory rules.'
+        Assert-True ($updated.prompt.Contains('obtain clearance on the current revision')) 'Service prompt lost independent review.'
         Assert-True (-not $updated.prompt.Contains('TASK COMPLETION REVIEW') -and -not $updated.prompt.Contains('GI UPDATE STATUS')) 'Service forwarding leaked sender project preferences.'
         Assert-True ($updated.prompt.EndsWith($service.tool_input.prompt) -and $updated.threadId -eq 'unchanged-target' -and $updated.target.projectId -eq 'unchanged-project') 'Service hook changed task text or destination.'
         $service.tool_input.prompt = $updated.prompt

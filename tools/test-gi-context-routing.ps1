@@ -80,6 +80,10 @@ try {
     Assert-Contains $mandatoryRules '## Database Raw Output' 'Raw output routing must remain in mandatory Work/Complete context, including startup and mandatory-only hooks.'
     Assert-Contains $mandatoryRules 'patterns/AGENTS_RUNTIME/07-scope-and-evidence.md' 'Mandatory raw routing must load the full database contract.'
     Assert-Contains $mandatoryRules '## Code-Change Gate' 'Code-change checks must remain in mandatory Work, Complete and service context.'
+    foreach ($rule in @('Prove one path before rollout', 'automatically delegate independent review',
+        'obtain clearance on the current revision', 'Review-only tasks never recurse')) {
+        Assert-Contains $mandatoryRules $rule "Missing pilot or independent review requirement: $rule"
+    }
     Assert-Contains $mandatoryRules 'behavior for missing or invalid data' 'Mandatory code-change checks must cover missing and invalid data.'
     Assert-Contains $mandatoryRules 'inventory all agreed areas before edits' 'Mandatory completion must cover the whole agreed scope.'
     Assert-Contains $mandatoryRules 'documented project requirement' 'Mandatory context must include authorization for heavy verification.'
@@ -607,6 +611,7 @@ try {
         $phasePacket = (& $builderPath -Phase $phase -SkipUpdateCheck | Out-String).Replace("`r`n", "`n")
         Assert-Contains $phasePacket $mandatoryRules "Phase $phase omitted mandatory rules."
         Assert-Contains $phasePacket "MANDATORY TASK RULES ($phase)" 'Missing phase identity.'
+        if ($phasePacket.TrimEnd().Length -gt $budgets.mandatory_hook_max_chars) { throw "$phase hook payload exceeds its cap." }
         if ($phasePacket.Length -gt [int]$budgets.route_packet_default_max_chars) { throw 'Phase context exceeded its unchanged budget.' }
     }
     $servicePacket = (& $builderPath -Phase Work -MandatoryOnly -CommandText 'not a GI route' | Out-String).Replace("`r`n", "`n").TrimEnd()

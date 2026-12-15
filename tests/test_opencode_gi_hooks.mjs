@@ -5,6 +5,23 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+
+function fixtureGit(args) {
+  const git = process.platform === 'win32'
+    ? process.env.PATH.split(path.delimiter)
+      .filter(dir => path.isAbsolute(dir))
+      .flatMap(dir => /[\\/](mingw64|mingw32|clangarm64)[\\/]bin[\\/]?$/i.test(dir)
+        ? [path.join(dir, 'git.exe')]
+        : ['mingw64', 'mingw32', 'clangarm64'].map(arch =>
+          path.resolve(dir, '..', arch, 'bin', 'git.exe')))
+      .find(existsSync)
+    : 'git';
+  assert.ok(git, 'Native Git for Windows is required for windowless tests');
+  execFileSync(git, ['--no-pager', '-c', 'core.fsmonitor=false', '-c',
+    'core.hooksPath=' + (process.platform === 'win32' ? 'NUL' : '/dev/null'), ...args],
+    { windowsHide: true, shell: false });
+}
 
 const source = fileURLToPath(new URL('../', import.meta.url));
 const files = [
@@ -25,7 +42,7 @@ async function fixture(t) {
     await copyFile(path.join(source, file), path.join(root, file));
   }
   await writeFile(path.join(root, '.gitignore'), '.opencode/.gi-hook-state/\n.codex/.gi-hook-state/\n');
-  execFileSync('git', ['init', '--quiet', root]);
+  fixtureGit(['init', '--quiet', root]);
   const { default: plugin } = await import(pathToFileURL(path.join(root, files[0])).href);
   const reviews = [];
   let sequence = 0;
@@ -64,6 +81,7 @@ test('OpenCode loads actual rules, restores compaction and forwards task argumen
   const original = { prompt: 'Original — задача\r\nsecond line', subagent_type: 'explore', task_id: 'existing-session', description: 'unchanged' };
   const output = { args: { ...original } };
   await f.hooks['tool.execute.before']({ sessionID: f.sessionID, tool: 'task' }, output);
+  assert.ok(output.args.prompt.includes('obtain clearance on the current revision'));
   assert.ok(output.args.prompt.includes(rules));
   assert.ok(output.args.prompt.endsWith(original.prompt));
   assert.ok(!output.args.prompt.includes('TASK COMPLETION REVIEW'));
@@ -98,7 +116,7 @@ test('OpenCode finishes successful turns without synthetic messages and stores n
 test('OpenCode fails visibly and finitely on bad checks; missing rules deny task forwarding', async (t) => {
   const f = await fixture(t);
   await writeFile(path.join(f.root, 'bad.txt'), 'bad whitespace  \n');
-  execFileSync('git', ['-C', f.root, 'add', '--', 'bad.txt']);
+  fixtureGit(['-C', f.root, 'add', '--', 'bad.txt']);
   await f.finish();
   assert.equal(f.reviews[0].body.noReply, true);
   assert.equal(f.reviews[0].body.parts[0].synthetic, true);
@@ -117,11 +135,11 @@ test('OpenCode fails visibly and finitely on bad checks; missing rules deny task
 test('OpenCode completes silently after a real failure is repaired', async (t) => {
   const f = await fixture(t);
   await writeFile(path.join(f.root, 'bad.txt'), 'bad whitespace  \n');
-  execFileSync('git', ['-C', f.root, 'add', '--', 'bad.txt']);
+  fixtureGit(['-C', f.root, 'add', '--', 'bad.txt']);
   await f.finish();
   assert.equal(f.reviews.length, 1);
   await writeFile(path.join(f.root, 'bad.txt'), 'fixed\n');
-  execFileSync('git', ['-C', f.root, 'add', '--', 'bad.txt']);
+  fixtureGit(['-C', f.root, 'add', '--', 'bad.txt']);
   await f.finish();
   assert.equal(f.reviews.length, 1);
   assert.equal((await f.audit()).at(-1).outcome, 'completion_allowed');

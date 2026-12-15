@@ -22,6 +22,8 @@ TODO: describe the product, users, and primary runtime surface.
   setup, load `20-unity-projects.md` before proceeding.
 
 <!--gi-->
+- Before replication or handoff follow Pilot And Independent Review in
+  `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`. A pending review is not clearance.
 - Verify the full task, report gaps, and agree material complexity first.
 - Active GI hooks load rules; successful checks are silent. Review before final.
   Otherwise run `tools/get-gi-context.ps1` before work and `-Phase Complete`

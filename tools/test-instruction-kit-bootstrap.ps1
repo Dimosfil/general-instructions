@@ -224,6 +224,8 @@ try {
         }
         $architectureText = [System.IO.File]::ReadAllText((Join-Path $target $mechanismFiles[0]))
         foreach ($needle in @('## System Mechanism And Responsibility Gate',
+            '## Pilot And Independent Review', 'separate non-author agent',
+            'A pending review leaves dependent work paused', 'without editing or commissioning another review',
             'scenario -> mechanism -> contract owner -> change location ->',
             'owns the bypass', 'removal', 'side effects')) {
             if (-not $architectureText.Contains($needle)) {

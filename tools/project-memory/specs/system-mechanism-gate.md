@@ -1,7 +1,7 @@
 # System Mechanism And Responsibility Gate Contract
 
 Status: current accepted instruction behavior.
-Last checked: 2026-10-13.
+Last checked: 2026-12-15.
 
 ## Purpose And Ownership
 
@@ -11,10 +11,11 @@ an automated guarantee that an agent will follow it.
 
 - Detailed behavioral source: `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`,
   section System Mechanism And Responsibility Gate.
-- Loading: root/project-template `AGENTS.md`, runtime modules 04, 06, and 15.
+- Loading: root/project-template `AGENTS.md`, runtime modules 03, 04, 06, and 15.
 - Execution and completion: senior-engineering and coherent-batch patterns.
 - Consumer propagation: agreements template, installer, kit metadata, and
-  `2026.10.13.2__enforce_system_mechanism_and_responsibility_gate`.
+  `2026.10.13.2__enforce_system_mechanism_and_responsibility_gate` and
+  `2026.12.15.1__pilot_and_independent_review`.
 
 ## Workflow
 
@@ -28,6 +29,15 @@ an automated guarantee that an agent will follow it.
 5. Verify scenario behavior, ownership, related invariants, and side effects;
    align code, tests, docs, and durable specs in the same scoped batch.
 
+## Pilot And Independent Review
+
+Module 03 requires early verification and independent clearance. The detailed
+decision owner is Pilot And Independent Review in the architecture pattern.
+Modules 15, coherent batch verification and modular coordination consume it.
+A review assignment never spawns another review. Pending or unavailable
+clearance pauses dependent work only. This is separate from optional response
+review and from hook delivery. No new host permission is implied.
+
 ## Decision Cases
 
 | Case | Required behavior |
@@ -40,6 +50,11 @@ an automated guarantee that an agent will follow it.
 | Contract-defined transaction rollback or recovery | Preserve and verify that contract; do not classify all compensation as a workaround |
 | A small edit has an adequate current mapping | Reuse it; avoid extra approval, broad scans, or new document ceremony |
 | A test asserts only the implementation's shape | Add relevant scenario/contract evidence; do not claim intermediate effects or live behavior verified |
+| One-line change to a critical invariant | Independent review before handoff |
+| Correct pilot with style suggestions only | Continue after explicit clearance |
+| New batch selected by a changed filter | Recheck selection before replication |
+| Major defect in a pilot with passing tests | Fix and independently confirm the current revision before expansion |
+| Reviewer unavailable | Continue unrelated work and report the dependent step |
 
 ## Verification And Limits
 
