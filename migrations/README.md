@@ -14,7 +14,7 @@ YYYY.MM.DD.N__short_description.md
 ```
 
 Apply migrations in filename order and record applied migration IDs in
-`gi/tools/project-memory/instruction-kit.json`.
+`tools/project-memory/instruction-kit.json`.
 
 ## Release Order
 
@@ -25,7 +25,7 @@ late, deliver the omitted changes through a new forward migration: advancing a
 checkpoint or an equal-version zero-pending result does not verify file delivery.
 
 Before committing or publishing a source release, run
-`gi/tools/test-instruction-kit-release.ps1 -BaseRef
+`tools/test-instruction-kit-release.ps1 -BaseRef
 <previous-published-ref>` against the actual previous release commit. The check
 includes untracked, staged and committed additions relative to that ref and
 rejects removal/renaming of released migration IDs. Keep

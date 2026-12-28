@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE_PATH = ROOT / "gi/tools/project-memory/code_intelligence.py"
+MODULE_PATH = ROOT / "tools/project-memory/code_intelligence.py"
 SPEC = importlib.util.spec_from_file_location("code_intelligence", MODULE_PATH)
 assert SPEC and SPEC.loader
 CODE_INTELLIGENCE = importlib.util.module_from_spec(SPEC)

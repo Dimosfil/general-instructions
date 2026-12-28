@@ -55,17 +55,17 @@ It should contain:
   refactoring, identify the scenario, existing mechanism, contract owner,
   change location, and verification. Correct the cause at its owner, use or
   extend existing mechanisms, and justify bypasses. Verify results and related
-  side effects. Follow the gate in `gi/patterns/ARCHITECTURE_AND_CODE_QUALITY.md`.
+  side effects. Follow the gate in `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`.
 - Modular system rules: for a large service with independently developed parts,
   keep a system map, module passports, and public contracts in the project.
   Assign data and contract ownership, coordinate dependent agent work through
   agreed boundaries, and verify the assembled workflow. Follow
-  `gi/patterns/MODULAR_SERVICE_ENGINEERING.md` and start from its linked templates.
+  `patterns/MODULAR_SERVICE_ENGINEERING.md` and start from its linked templates.
 - Technology stack inventory: keep
-  `gi/tools/project-memory/specs/technology-stack.md` current for GI-enabled
+  `tools/project-memory/specs/technology-stack.md` current for GI-enabled
   projects, with verified runtimes, frameworks, package managers, build/test
   tools, storage, services, commands, evidence, and gaps. Follow
-  `gi/patterns/TECHNOLOGY_STACK_INVENTORY.md`.
+  `patterns/TECHNOLOGY_STACK_INVENTORY.md`.
 - Feature workflow contracts: when a feature has an agreed runtime workflow,
   loading order, branching state flow, background work, or user-visible
   guarantee, record it in project-local docs and require agents to read it
@@ -92,7 +92,7 @@ Do not duplicate the whole instruction set everywhere. Keep `AGENTS.md` the sour
 Create a local memory folder, for example:
 
 ```text
-gi/tools/project-memory/
+tools/project-memory/
 ```
 
 Minimum contents:
@@ -124,13 +124,13 @@ If no shared instruction library is available, create a local project intake
 folder such as:
 
 ```text
-gi/tools/instruction-updates/
+tools/instruction-updates/
 ```
 
 or, when the project already has agent memory:
 
 ```text
-gi/tools/project-memory/instruction-updates/
+tools/project-memory/instruction-updates/
 ```
 
 Use this filename pattern:
@@ -144,7 +144,7 @@ they are clearly marked as examples. Do not add the shared instruction library
 as a dependency, package, submodule, symlink, or runtime reference unless the
 user explicitly asks for that.
 
-Recommended pattern: use `gi/tools/project-memory/project_memory.sqlite` as a local
+Recommended pattern: use `tools/project-memory/project_memory.sqlite` as a local
 SQLite memory/index for the agent, not as the product database and not as part
 of the application runtime. Commit only reviewable docs, schema/scripts, and
 Markdown exports when useful. Keep the SQLite file ignored when it is large or
@@ -153,7 +153,7 @@ rebuildable.
 SQLite agent memory should support targeted queries, for example search by
 symbol, path, topic, error, or feature name. Do not dump the database or load it
 whole into context. Use small SQL queries with `LIMIT`, and keep durable notes
-exportable to Markdown such as `gi/tools/project-memory/NOTES.md`.
+exportable to Markdown such as `tools/project-memory/NOTES.md`.
 
 Use two project-memory layers:
 
@@ -169,42 +169,42 @@ architecture decisions, write platform-neutral specifications that explain the
 behavior, algorithms, business rules, states, failures, and verification without
 depending on the current implementation language or framework. Include a current
 implementation map as evidence, but do not make code structure the only source
-of behavioral truth. Use `gi/patterns/PROJECT_MEMORY_SPECIFICATIONS.md`.
+of behavioral truth. Use `patterns/PROJECT_MEMORY_SPECIFICATIONS.md`.
 
 Split project-memory specifications by meaning. Prefer focused files such as
-`gi/tools/project-memory/specs/features/<feature>.md`,
-`gi/tools/project-memory/specs/business-rules/<domain>.md`,
-`gi/tools/project-memory/specs/data-model/<entity>.md`, and
-`gi/tools/project-memory/specs/integration-contracts/<boundary>.md` over a single
+`tools/project-memory/specs/features/<feature>.md`,
+`tools/project-memory/specs/business-rules/<domain>.md`,
+`tools/project-memory/specs/data-model/<entity>.md`, and
+`tools/project-memory/specs/integration-contracts/<boundary>.md` over a single
 large document. Keep major architecture rewrites and platform migrations in
-`gi/tools/project-memory/architecture-migrations.md`.
+`tools/project-memory/architecture-migrations.md`.
 
-Do not use `gi/tools/project-memory/` as a dumping ground for raw work results,
+Do not use `tools/project-memory/` as a dumping ground for raw work results,
 generated product outputs, screenshots, photos, crawled/downloaded files, large
 logs, model outputs, build artifacts, export bundles, or run datasets. Store
 those files in a project-local artifact/evidence/output/data/docs-asset location
 and keep only compact manifests, summaries, checksums, or links in project
 memory when needed for a decision, contract, failure, or verification result.
 
-Do not use `gi/tools/` as the default destination for generated product output,
+Do not use `tools/` as the default destination for generated product output,
 selected-run artifacts, uploaded site contents, screenshots, raw exports, build
-bundles, downloaded datasets, or one-off work results. Keep `gi/tools/` for durable
+bundles, downloaded datasets, or one-off work results. Keep `tools/` for durable
 development and agent tooling such as scripts, adapters, bootstrap commands,
 deployment helpers, and redacted examples or manifests. Document the project's
 artifact, evidence, output, data, docs-asset, build, or release locations.
 
 Do not classify a file as durable tooling from its executable extension. A
 single-task Python/PowerShell/shell research probe, exploratory scraper, data
-inspection script, or throwaway diagnostic must not go under `gi/tools/` or a new
+inspection script, or throwaway diagnostic must not go under `tools/` or a new
 `tools/research`, `tools/probes`, or `tools/scratch` subtree. Prefer an inline
 command. If a file is required, use a documented ignored scratch/temp location
-outside `gi/tools/`, remove it after use, and store only necessary results in the
-documented evidence or artifact location. Put a script in `gi/tools/` only when it
+outside `tools/`, remove it after use, and store only necessary results in the
+documented evidence or artifact location. Put a script in `tools/` only when it
 has a stable reusable contract and an expected future caller.
 
 For projects that depend on, research, vendor, or regularly interact with other
 repositories, cloned examples, services, libraries, docs sites, or upstream
-tools, keep `gi/tools/project-memory/specs/integration-contracts/connected-projects.md`
+tools, keep `tools/project-memory/specs/integration-contracts/connected-projects.md`
 as the register of connected projects. Record each project's purpose, business
 or architectural role, local folder when applicable, canonical Git or docs URLs,
 service IDs or runtime endpoints, owner/source of truth, data/API contract,
@@ -218,22 +218,22 @@ too large to read cheaply, introduce or rebuild the SQLite memory/index and keep
 Markdown as the concise reviewable export.
 
 When a project needs retrieval that can later grow into semantic RAG, add a
-project-local `gi/tools/project-memory/rag-system.json` from
-`gi/templates/rag-system.template.json` and follow
-`gi/patterns/RAG_SYSTEM_STRUCTURE.md`. Keep Chroma, Qdrant, pgvector, and similar
+project-local `tools/project-memory/rag-system.json` from
+`templates/rag-system.template.json` and follow
+`patterns/RAG_SYSTEM_STRUCTURE.md`. Keep Chroma, Qdrant, pgvector, and similar
 stores behind a retrieval adapter so `gi` startup, memory writeback, and prompt
 assembly do not depend on one vector database.
 
 Before enabling vector retrieval, prepare semantic-ready chunks and embedding
-metadata. Use `gi/patterns/SEMANTIC_RAG_RETRIEVAL.md`, keep the generated
+metadata. Use `patterns/SEMANTIC_RAG_RETRIEVAL.md`, keep the generated
 `semantic-corpus.jsonl` ignored, and add a small eval set from
-`gi/templates/semantic-retrieval-evals.template.md`.
+`templates/semantic-retrieval-evals.template.md`.
 
 For analysis, refactoring, migration, or multi-step implementation tasks, create
 or update a concise checklist in the project's durable planning location before
 editing code. For project-wide or ongoing work, use a shared task file such as
-`gi/tools/project-memory/pending-tasks.md`. For a large focused task, create a
-dedicated Markdown plan in `gi/tools/project-memory/` with a clear task name.
+`tools/project-memory/pending-tasks.md`. For a large focused task, create a
+dedicated Markdown plan in `tools/project-memory/` with a clear task name.
 
 Task plans should include the goal, planned changes, execution order, risks or
 dependencies, and verification steps. Track progress while working and keep the
@@ -246,9 +246,9 @@ in the same scoped change. Update the handoff summary separately only when the
 recent chat state needs to be handed to a future session.
 
 For complex product behavior, create feature workflow contracts in a local docs
-or memory area such as `docs/features/` or `gi/tools/project-memory/`. Use
-`gi/patterns/FEATURE_WORKFLOW_CONTRACTS.md` and
-`gi/templates/FEATURE_WORKFLOW_CONTRACT.template.md` to capture the agreed
+or memory area such as `docs/features/` or `tools/project-memory/`. Use
+`patterns/FEATURE_WORKFLOW_CONTRACTS.md` and
+`templates/FEATURE_WORKFLOW_CONTRACT.template.md` to capture the agreed
 workflow, branches, background work, loading/error states, and verification
 signals. Before changing a feature with a recorded contract, read it and
 preserve its user-visible guarantees unless the user explicitly changes the
@@ -275,7 +275,7 @@ project-local `rag-system.json` defines stricter values:
   roughly 10,000 chunks.
 
 Treat `gi sql` and `gi vector` as diagnostic commands. They should read
-`gi/tools/project-memory/rag-system.json`, run local stats/status helpers when
+`tools/project-memory/rag-system.json`, run local stats/status helpers when
 available, compare current counts with activation limits, and report whether
 SQL/FTS or vector retrieval is absent, current, stale, or recommended. They do
 not create external services or install heavy dependencies by default.
@@ -287,7 +287,7 @@ Create one command that restores project context.
 Example:
 
 ```powershell
-.\gi\tools\agent-start.ps1
+.\tools\agent-start.ps1
 ```
 
 It should print:
@@ -308,26 +308,26 @@ logs, full SQLite contents, generated files, or full diffs. Use line guards and
 targeted queries, such as `Get-Content -TotalCount`, `Get-Content -Tail`,
 `Select-String`, and `git diff --stat` on PowerShell.
 
-If the project has `gi/tools/project-memory/instruction-kit.json`, the startup
+If the project has `tools/project-memory/instruction-kit.json`, the startup
 script may compare its installed version with a configured local shared
 instruction library's `VERSION.md` and print a compact update notice. It should
 point to accepted release artifacts such as `CHANGELOG.md`, not to `updates/`.
 
-For applying updates, use `gi/patterns/INSTRUCTION_KIT_MIGRATIONS.md` and a
+For applying updates, use `patterns/INSTRUCTION_KIT_MIGRATIONS.md` and a
 project-local command copied from
-`gi/templates/check-instruction-kit-updates.template.ps1`.
+`templates/check-instruction-kit-updates.template.ps1`.
 
 On startup or after context loss, the agent should continue from recorded state,
 not from memory alone. It should read the latest summary, inspect relevant diffs,
 and only then edit files.
 
-Use `gi/patterns/RAG_STARTUP_FLOW.md` for token-conscious context restoration and
-`gi/patterns/FIRST_MESSAGE_HANDLING.md` for first-message title or bootstrap
+Use `patterns/RAG_STARTUP_FLOW.md` for token-conscious context restoration and
+`patterns/FIRST_MESSAGE_HANDLING.md` for first-message title or bootstrap
 behavior.
 
 ## 4. Define Optional Skills
 
-Use `gi/patterns/SKILL_MODULES.md` to decide whether a reusable capability should
+Use `patterns/SKILL_MODULES.md` to decide whether a reusable capability should
 be a rule, pattern, template, or skill.
 
 Create a skill only when the capability has a clear trigger and is too large or
@@ -338,7 +338,7 @@ skill lives under:
 skills/TODO-skill-name/SKILL.md
 ```
 
-Use `gi/templates/SKILL.template.md` as a starter. Keep skills self-contained,
+Use `templates/SKILL.template.md` as a starter. Keep skills self-contained,
 small, and free of secrets or project-specific data unless the project owns that
 skill locally.
 
@@ -347,7 +347,7 @@ skill locally.
 Create:
 
 ```text
-gi/tools/AGENT_WORKING_AGREEMENTS.md
+tools/AGENT_WORKING_AGREEMENTS.md
 ```
 
 Include:
@@ -370,7 +370,7 @@ Include:
 Create:
 
 ```text
-gi/tools/AGENT_RUNBOOK.md
+tools/AGENT_RUNBOOK.md
 ```
 
 It should answer:
@@ -390,7 +390,7 @@ Every command should be copy-pasteable.
 Create:
 
 ```text
-gi/tools/summary/
+tools/summary/
 ```
 
 After meaningful work, write a concise summary named:
@@ -441,14 +441,14 @@ Before large changes, build a first map:
 
 Do not try to understand everything in one pass. Build a searchable index and record small verified findings.
 
-Use `gi/patterns/CONFIGURATION_BOUNDARIES.md` when adding or refactoring runtime
+Use `patterns/CONFIGURATION_BOUNDARIES.md` when adding or refactoring runtime
 settings. Treat accepted instruction-kit updates that introduce the
 configuration-boundary rule as a prompt to audit existing code for hard-coded
 deployment, user, environment, host, service, credential, path, feature-flag,
 and operational values, then refactor scoped findings into config as part of the
 migration when it is safe.
 
-Use `gi/patterns/DEVELOPMENT_TOOL_PRODUCT_BOUNDARIES.md` when building or changing
+Use `patterns/DEVELOPMENT_TOOL_PRODUCT_BOUNDARIES.md` when building or changing
 orchestrators, task managers, agent harnesses, generators, scaffolding tools, or
 workflow UIs. Verify that no sample product, demo domain, customer name, folder
 slug, stack, or test task is treated as a built-in runtime concept. Detailed
@@ -465,7 +465,7 @@ to keep abstractions grounded in current needs. Prefer composition when
 combining independent capabilities. Do not mix orchestration, domain logic, UI
 rendering, persistence, external service calls, and config loading in one
 unstructured layer. Record consequential quality goals and architecture
-tradeoffs with evidence, following `gi/patterns/ARCHITECTURE_AND_CODE_QUALITY.md`.
+tradeoffs with evidence, following `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`.
 
 ## 9. Establish Quality Gates
 
@@ -503,14 +503,14 @@ Write the policy clearly:
 - Whether full diffs are allowed in chat. Default: avoid full diff dumps unless
   the user explicitly asks.
 - Commit message language preferences. Default: English primary, with optional
-  additional languages stored in `gi/tools/project-memory/git-preferences.json`.
+  additional languages stored in `tools/project-memory/git-preferences.json`.
 
 Default safe rule: the agent edits and verifies; the user reviews and commits.
 The agent commits only when the user explicitly asks. Use
-`gi/patterns/GIT_WORKFLOW.md` for the reusable policy and
-`gi/templates/select-git-commit-languages.template.ps1` to configure project-local
+`patterns/GIT_WORKFLOW.md` for the reusable policy and
+`templates/select-git-commit-languages.template.ps1` to configure project-local
 commit-message languages. The startup script may also expose the same selector
-through `gi/tools/agent-start.ps1 -ConfigureGitCommitLanguages`.
+through `tools/agent-start.ps1 -ConfigureGitCommitLanguages`.
 
 ## 11. Protect Secrets And Generated Noise
 
@@ -519,12 +519,12 @@ Before real work starts:
 - Review `.gitignore`.
 - Ignore local databases, logs, cache folders, build outputs, temp folders.
 - During repository cleanup or GitHub preparation, do not remove `AGENTS.md`,
-  `gi/tools/`, `gi/tools/project-memory/`, `skills/`, bootstrap/update/deploy scripts,
+  `tools/`, `tools/project-memory/`, `skills/`, bootstrap/update/deploy scripts,
   or agent-facing instruction/config files just because they look internal.
   Inspect them first and preserve them when they provide RAG startup, durable
   project memory, update flow, deployment, or agent workflow support.
 - Classify SQLite/database files before deleting or committing them. Generated
-  agent-memory indexes such as `gi/tools/project-memory/project_memory.sqlite`
+  agent-memory indexes such as `tools/project-memory/project_memory.sqlite`
   should usually stay ignored and rebuildable, while README files, Markdown/JSON
   exports, schemas, and indexing scripts should be committed when useful.
 - Never store credentials in summaries or notes.
@@ -565,15 +565,15 @@ The next chat should never have to reconstruct the previous session from vibes.
 - [ ] Root `AGENTS.md`
 - [ ] Root `README.md` with human setup and AI redirect
 - [ ] `.gitignore`
-- [ ] `gi/tools/AGENT_WORKING_AGREEMENTS.md`
-- [ ] `gi/tools/AGENT_RUNBOOK.md`
-- [ ] `gi/tools/summary/`
-- [ ] `gi/tools/project-memory/README.md`
-- [ ] `gi/tools/project-memory/STUDY_PLAN.md`
-- [ ] `gi/tools/project-memory/instruction-kit.json`
-- [ ] `gi/tools/project-memory/git-preferences.json`
-- [ ] `gi/tools/select-git-commit-languages.ps1`
-- [ ] `gi/tools/check-instruction-kit-updates.ps1`
+- [ ] `tools/AGENT_WORKING_AGREEMENTS.md`
+- [ ] `tools/AGENT_RUNBOOK.md`
+- [ ] `tools/summary/`
+- [ ] `tools/project-memory/README.md`
+- [ ] `tools/project-memory/STUDY_PLAN.md`
+- [ ] `tools/project-memory/instruction-kit.json`
+- [ ] `tools/project-memory/git-preferences.json`
+- [ ] `tools/select-git-commit-languages.ps1`
+- [ ] `tools/check-instruction-kit-updates.ps1`
 - [ ] Optional project-local skills under `skills/`
 - [ ] Optional local agent memory SQLite/index script
 - [ ] Optional Markdown export for durable agent notes

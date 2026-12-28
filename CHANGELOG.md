@@ -2,11 +2,6 @@
 
 Accepted changes for the shared instruction library.
 
-## 2026.12.28
-
-- Keep GI files under `gi/`. Preserve project roots, host entrypoints and local
-  preferences. Migration `2026.12.28.1__gi_layout`.
-
 ## 2026.12.15
 
 - Verify the first path before replication and require independent clearance
