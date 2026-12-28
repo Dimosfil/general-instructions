@@ -4,6 +4,9 @@ Accepted changes for the shared instruction library.
 
 ## 2026.12.28
 
+- Save substantive discussion changes even without code and resume the selected
+  topic through the shared loader. Migration `2026.12.28.3__discussion_handoff`.
+
 - Critical warning for projects that installed the withdrawn GI version
   `2026.12.28.1`. Preserve existing files and check project progress before
   any manual recovery. This notice does not move or repair files.

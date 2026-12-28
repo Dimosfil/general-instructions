@@ -13,7 +13,7 @@ question, command, path, or error that needs project context.
 ## Flow
 
 1. Read root `AGENTS.md`.
-2. Read only the latest handoff summary from `tools/summary/`, and read only
+2. Read the requested topic or latest handoff from `tools/summary/`, and read only
    its heading, current state, and next steps unless the current task needs more.
    If the task is to answer "where did we stop?", also compare the summary with
    the most recent visible thread conclusion or user-provided evidence. Prefer
@@ -26,8 +26,8 @@ question, command, path, or error that needs project context.
 6. For feature or business-logic work, read the relevant project-memory
    specification or feature workflow contract before editing when one exists.
 7. After meaningful work, write verified durable findings to project memory and
-   update the relevant specification. Write a handoff summary separately when
-   chat state needs to be carried to the next session.
+   update the relevant specification. Write a handoff summary separately automatically for new
+   substantive discussion results per AGENTS_RUNTIME/01-purpose.md.
    Keep that summary focused on thread substance as a thematic handoff: break
    the thread into meaningful topic sections, list and briefly describe key
    theses under each topic, and add detail only when a complex topic needs it.

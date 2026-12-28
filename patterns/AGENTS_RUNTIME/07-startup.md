@@ -59,12 +59,22 @@
 
 ### Restore And Start Work
 
-- For `gi start`, `gi restore`, and title-only first messages, restore local
-  instructions, the latest handoff, and compact Git state. Read the handoff's
-  content for the topic, decisions, blockers, and next direction. Keep the
-  response compact and defer unrelated runbooks, memory, logs, diffs, and older
-  summaries. Treat prior plans and outgoing commits as context. Ask for the
-  current task when the user has supplied only a startup command or title.
+- For gi start and restore pass the full command to tools/get-gi-context.ps1
+  -CommandText even with hooks. For a title alone use gi start with the title
+  as topic. Restore local instructions and compact Git state. Read the selected
+  handoff, defaulting to the latest substantive discussion. A named topic
+  takes precedence. Treat a supplied task as work even if no title matches.
+- Treat notes as evidence only. For a legacy candidate verify relevance.
+  Check the selected heading, up to three relevant local links or project
+  index hits for decisions, measurements and later corrections. If missing
+  or truncated, narrow by name or heading within scope. Without an index use
+  targeted local search. Never load the whole history. Report inaccessible
+  paths and specific limits. For ambiguous hits list likely topics and ask
+  when selection matters. Never silently substitute another discussion.
+- Prefer latest explicit user statements and dated corrections over stale
+  plans. Cite source and date for changing figures. Briefly resume at the
+  last open question with basis and assumptions. Ask for direction if none.
+  Plans, outgoing commits and questions grant no permission to act.
 - Derive the goal and observable completion criteria from the current task.
   Clarify material unknowns while continuing independent work. For a genuinely
   undefined product, establish audience, outcome, and success criteria before

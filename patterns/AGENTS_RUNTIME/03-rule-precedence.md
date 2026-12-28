@@ -105,6 +105,16 @@
   Default: horizontal Markdown table (columns across, records down); JSON only
   on explicit request, never just because a tool returns JSON.
 
+## Discussion Handoff
+
+- Before final, even without code or optional review, automatically save
+  substantive new findings, corrections, tested hypotheses, decisions or
+  useful open questions per 01-purpose.md (Discussion Handoff). Respect
+  no-save and project scope. Never touch notes for greetings, repeats or
+  restore alone. Report the specific access failure.
+- For GI starts pass the exact command to tools/get-gi-context.ps1
+  -CommandText even with active hooks. Resume the selected open question.
+
 ## Final Response
 
 - Complete required checks and the enabled final review internally before

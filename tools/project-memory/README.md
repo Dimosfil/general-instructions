@@ -3,6 +3,8 @@
 This folder stores concise, implementation-driving project knowledge for AI
 agents.
 
+[Discussion handoff](specs/discussion-handoff.md)
+
 Automatic GI updates: [execution contract](specs/instruction-kit-auto-update.md).
 
 Unity MCP host routing: [integration contract](specs/integration-contracts/unity-mcp-routing.md).

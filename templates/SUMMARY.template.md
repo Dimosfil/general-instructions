@@ -1,6 +1,14 @@
-# Agent Work Summary
+# TODO descriptive topic
 
 Date: TODO
+Goal and latest conclusion with basis: TODO
+Assumptions, limits and dated sources: TODO
+Agreed decisions vs proposals: TODO
+Unresolved question and next useful step: TODO
+Corrections, reasons and links to comparisons: TODO
+
+<!-- Reuse tools/summary/<topic>_AGENT_WORK_SUMMARY.md.
+Omit unused sections. Follow Discussion Handoff in 01-purpose.md. -->
 
 ## Current State
 

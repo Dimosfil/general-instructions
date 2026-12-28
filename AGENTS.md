@@ -64,7 +64,7 @@ task-relevant modules under `patterns/AGENTS_RUNTIME/`.
 
 | Situation | Start here |
 | --- | --- |
-| Resume prior work | `07-startup.md` and the latest relevant note in `tools/summary/`. |
+| Resume prior work | `07-startup.md` and the requested or latest topic in `tools/summary/`. |
 | Find a module, contract, or business rule | Project README and the relevant specification in `tools/project-memory/`. Use `01-purpose.md` or `02-repository-map.md` for orientation. |
 | Implement, fix, or refactor | The affected contract and owner. Use the Code-Change Gate in `03-rule-precedence.md` and the relevant section of `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`. |
 | Author reusable content or manage context | `04-content-and-authoring.md` or `06-tool-usage-and-token-economy.md`. |

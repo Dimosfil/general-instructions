@@ -25,7 +25,7 @@ architecture, and operational details in each project's own documentation.
 - Builds update status, routed context, and hard-capped `gi start` evidence in
   one helper invocation, failing the startup packet when its update check fails.
   Startup-only sections restore project instructions,
-  working agreements, language preferences, the canonical handoff, compact Git
+  working agreements, language preferences, the selected or latest handoff, compact Git
   state, runbook hints, and memory search under regression-tested budgets.
   Text budgets count CRLF and LF identically after LF normalization; file
   budgets measure normalized UTF-8 bytes and packet budgets measure characters.
@@ -87,7 +87,7 @@ General Instructions Library - переносимый, независимый о
   агент загружал только её контракт и обязательные модули правил.
 - Собирает статус обновлений, маршрутный контекст и ограниченный контекст
   `gi start` одним вызовом. Только при старте лениво возвращает локальные
-  инструкции, рабочие соглашения, языковые настройки, каноническое саммари,
+  инструкции, рабочие соглашения, языковые настройки, сводку по выбранной или последней теме,
   Git-состояние, подсказки runbook и поиска по памяти в проверяемом бюджете.
 - Включает шаблоны, чек-листы, playbook-документы и данные миграций для
   согласованного внедрения и обновления набора инструкций.
@@ -188,3 +188,19 @@ Start with:
 - `checklists/`: short operational checklists.
 - `updates/`: maintenance-only dated recommendations for this repository.
   External projects should not read this folder during startup.
+
+## Continuing a discussion
+
+The answering agent saves new conclusions before final, even without code.
+Hooks inject the rule. Stop stays quiet. Keep a descriptive title and lead
+with current evidence and the open question in
+`tools/summary/<topic>_AGENT_WORK_SUMMARY.md`. Reuse timestamped notes.
+See [Discussion Handoff](patterns/AGENTS_RUNTIME/01-purpose.md#discussion-handoff).
+
+Use gi start for the last discussion by modification time, or
+**ги старт, продолжим А** / **gi restore A** for a topic. Installed
+tools/agent-start.ps1 also accepts -Topic A. The loader checks filenames,
+headings, Markdown links and optional tools/summary/index.md links. Legacy
+suffixes such as -analysis.md, _разбор.md and .аналитика.md identify
+candidates. No renaming or index build is required. When search is limited,
+narrow the query and verify dated corrections in linked project materials.

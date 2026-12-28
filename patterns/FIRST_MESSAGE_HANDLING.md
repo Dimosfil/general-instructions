@@ -117,8 +117,8 @@ Examples:
 - `gi саммари` or `gi summary`: write a handoff summary file under
   `tools/summary/`.
 - `gi старт` or `gi restore`: restore project context from `AGENTS.md`, the
-  latest handoff summary, and `tools/agent-start.ps1`, then stop and ask what
-  to do next.
+  selected or latest handoff via `tools/get-gi-context.ps1 -CommandText`,
+  then resume the open question under 07-startup.md.
 - `gi start sprint`, `gi sprint start`, or equivalent active-sprint wording:
   restore only the startup context required for task-manager work, then use the
   configured manager contract to take the active Sprint/Cycle into work.

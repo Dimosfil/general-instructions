@@ -296,7 +296,7 @@ It should print:
 - working agreements
 - git commit language preferences
 - instruction-kit update notices
-- latest summary
+- selected or latest summary
 - `git status --short`
 - useful `git diff --stat` information
 - next recommended commands
@@ -318,7 +318,7 @@ project-local command copied from
 `templates/check-instruction-kit-updates.template.ps1`.
 
 On startup or after context loss, the agent should continue from recorded state,
-not from memory alone. It should read the latest summary, inspect relevant diffs,
+not from memory alone. It should read the selected or latest summary, inspect relevant diffs,
 and only then edit files.
 
 Use `patterns/RAG_STARTUP_FLOW.md` for token-conscious context restoration and
@@ -393,10 +393,12 @@ Create:
 tools/summary/
 ```
 
-After meaningful work, write a concise summary named:
+For new substantive results even without code, maintain a concise handoff
+per Discussion Handoff in patterns/AGENTS_RUNTIME/01-purpose.md. Reuse matching
+timestamped notes or name new ones as follows.
 
 ```text
-YYYY-MM-DD_HH-mm-ss_AGENT_WORK_SUMMARY.md
+<topic>_AGENT_WORK_SUMMARY.md
 ```
 
 Include:
@@ -590,7 +592,7 @@ The agent must not load the whole repository, full chat history, or all summarie
 
 Startup context should include only:
 - AGENTS.md
-- latest handoff summary
+- selected or latest handoff summary
 - relevant memory notes found by search
 - current git status
 - `git diff --stat`, not full `git diff`

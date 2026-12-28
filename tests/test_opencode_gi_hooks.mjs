@@ -75,6 +75,8 @@ test('OpenCode loads actual rules, restores compaction and forwards task argumen
   const system = { system: ['existing system'] };
   await f.hooks['experimental.chat.system.transform']({ sessionID: f.sessionID }, system);
   assert.ok(system.system[1].includes(rules));
+  assert.match(system.system[1], /automatically save[\s\S]*no-save and project scope/);
+  assert.match(system.system[1], /-CommandText even with active hooks/);
   const compact = { context: ['existing compact context'] };
   await f.hooks['experimental.session.compacting']({ sessionID: f.sessionID }, compact);
   assert.ok(compact.context[1].includes(rules));

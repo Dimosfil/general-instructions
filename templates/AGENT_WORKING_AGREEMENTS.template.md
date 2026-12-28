@@ -390,6 +390,9 @@ or:
 - `gi` means `general-instructions`, not `git`. Missing `.git` blocks only the
   automatic commit/push step after a successful GI update; it does not block
   checking or applying instruction-kit file updates.
+- Apply Discussion Handoff in patterns/AGENTS_RUNTIME/01-purpose.md
+  automatically for substantive changes, including discussion without code.
+  Follow 07-startup.md for topic selection even with active hooks.
 - Treat `gi саммари` and `gi summary` as requests to write a handoff summary
   file under `tools/summary/`, not only as requests to summarize in chat.
 - Keep handoff summaries focused on thread substance as a thematic handoff, not
@@ -411,7 +414,7 @@ or:
   Mention repository state only when it affects the next agent's action. If a
   step-by-step protocol is needed, add a separate `Thread Timeline` section or
   file only when the user asks or the timeline materially helps the handoff.
-- When asked where a previous thread stopped, compare the latest handoff summary
+- When asked where a previous thread stopped, compare the selected topic handoff
   with the most recent visible thread conclusion or user-provided evidence.
   Prefer the last explicit architectural/product decision, open question, or
   agreed next direction over incidental caveats in the summary. Do not turn an
