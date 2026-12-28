@@ -4,16 +4,16 @@ Reusable instructions in this repository are grouped by job.
 
 ## User Documents
 
-- `BOOTSTRAP.md`: canonical first-read contract for installing this instruction
+- `gi/BOOTSTRAP.md`: canonical first-read contract for installing this instruction
   kit from a Markdown link, GitHub URL, short repository name, or local checkout
   into the current active project.
 - `CHANGELOG.md`: accepted instruction-kit changes by version.
-- `config/gi-main.json`: bootstrap pointer to the local GI config service.
-- `config/gi-command-routes.json`: deterministic longest-prefix route manifest
+- `gi/config/gi-main.json`: bootstrap pointer to the local GI config service.
+- `gi/config/gi-command-routes.json`: deterministic longest-prefix route manifest
   that maps GI aliases to compact contracts and mandatory context files.
-- `config/gi-context-budgets.json`: executable size limits for entrypoints,
+- `gi/config/gi-context-budgets.json`: executable size limits for entrypoints,
   metadata, focused runtime modules, and routed context packets.
-- `COMMANDS.md`: compact user-facing GI command index; specific command
+- `gi/COMMANDS.md`: compact user-facing GI command index; specific command
   execution is routed lazily instead of loading the full command reference.
 - `USER_GUIDE.md`: short user-facing overview of the main instructions and
   rules.
@@ -21,81 +21,81 @@ Reusable instructions in this repository are grouped by job.
 
 ## Project Memory
 
-- `tools/project-memory/specs/instruction-kit-auto-update.md`: policy evidence,
+- `gi/tools/project-memory/specs/instruction-kit-auto-update.md`: policy evidence,
   checker-to-agent handoff, automatic application, and metadata invariants.
-- `tools/project-memory/specs/task-completion-review.md`: final-only verification
+- `gi/tools/project-memory/specs/task-completion-review.md`: final-only verification
   workflow, preference persistence, and evidence/reporting boundaries.
-- `tools/project-memory/verification-preferences.json`: current project setting.
-- `tools/project-memory/specs/authorization-and-verification.md`: authorization,
+- `gi/tools/project-memory/verification-preferences.json`: current project setting.
+- `gi/tools/project-memory/specs/authorization-and-verification.md`: authorization,
   scoped blockers, and proportionate verification contract with decision cases.
 
-- `tools/project-memory/README.md`: local project-memory usage, including the
+- `gi/tools/project-memory/README.md`: local project-memory usage, including the
   generated SQLite index workflow.
-- `tools/project-memory/build_project_memory_index.py`: stdlib-only SQLite
+- `gi/tools/project-memory/build_project_memory_index.py`: stdlib-only SQLite
   indexer for fast rebuilds from git tracked files and targeted searches.
-- `tools/project-memory/build_chroma_index.py`: optional Chroma adapter that
+- `gi/tools/project-memory/build_chroma_index.py`: optional Chroma adapter that
   builds and queries a generated local vector index from exported chunks.
-- `tools/project-memory/rag_check.py`: local RAG health and retrieval eval
+- `gi/tools/project-memory/rag_check.py`: local RAG health and retrieval eval
   runner for SQLite, semantic corpus, and Chroma consistency checks.
-- `tools/project-memory/code_intelligence.py`: provider-neutral local MCP bridge
+- `gi/tools/project-memory/code_intelligence.py`: provider-neutral local MCP bridge
   for allowlisted code context, dependency, risk, and health tools with Git
   freshness reporting.
-- `tools/project-memory/retrieval-evals.json`: reviewable retrieval eval cases
+- `gi/tools/project-memory/retrieval-evals.json`: reviewable retrieval eval cases
   for recurring keyword, semantic, and hybrid lookup expectations.
-- `tools/project-memory/architecture-migrations.md`: durable history of major
+- `gi/tools/project-memory/architecture-migrations.md`: durable history of major
   architecture rewrites and platform migrations for this repository.
-- `tools/project-memory/specs/build-output-policy.md`: build-output layout,
+- `gi/tools/project-memory/specs/build-output-policy.md`: build-output layout,
   Git exclusion, cleanup authorization, and verification contract.
-- `tools/project-memory/specs/project-tester.md`: information/start commands,
+- `gi/tools/project-memory/specs/project-tester.md`: information/start commands,
   project-local scenario ownership, run evidence, and completion contract.
-- `tools/project-memory/specs/git-finish.md`: command scope, all-changes
+- `gi/tools/project-memory/specs/git-finish.md`: command scope, all-changes
   selection, outgoing commits, exclusions, and completion evidence.
-- `tools/project-memory/specs/system-mechanism-gate.md`: implementation-time
+- `gi/tools/project-memory/specs/system-mechanism-gate.md`: implementation-time
   responsibility mapping, existing mechanisms, bypasses, and verification.
 
 ## Bootstrap Tools
 
-- `patterns/AGENTS_RUNTIME/15-final-review.md`: optional final review
+- `gi/patterns/AGENTS_RUNTIME/15-final-review.md`: optional final review
   with document conclusion-to-quotation mapping and its project On/Off/Cancel
   configuration contract.
-- `templates/select-task-verification.template.ps1`: On/Off/Cancel selector,
-  installed as `tools/select-task-verification.ps1` in consuming projects.
-- `templates/verification-preferences.template.json`: enabled-by-default final
+- `gi/templates/select-task-verification.template.ps1`: On/Off/Cancel selector,
+  installed as `gi/tools/select-task-verification.ps1` in consuming projects.
+- `gi/templates/verification-preferences.template.json`: enabled-by-default final
   task-result review preference; preserve existing selections.
-- `tools/test-task-verification.ps1`: preference and installed context scenarios.
-- `config/unity-mcp.json`: portable automatic Unity MCP setup policy and official
+- `gi/tools/test-task-verification.ps1`: preference and installed context scenarios.
+- `gi/config/unity-mcp.json`: portable automatic Unity MCP setup policy and official
   dependency sources, with no machine-specific paths.
-- `tools/ensure-unity-mcp.ps1`: idempotent Unity-only host/client/Pipeline setup
+- `gi/tools/ensure-unity-mcp.ps1`: idempotent Unity-only host/client/Pipeline setup
   used by bootstrap, accepted updates, and first-session host provisioning.
-- `tools/unity-mcp-router.mjs`: workspace gate for the official Unity MCP backend.
-- `tools/verify-unity-mcp.mjs`: bounded read-only initialize/tool-discovery probe.
-- `docs/unity-mcp-router.md`: setup lifecycle, authorization, opt-outs, and limits.
-- `tools/project-memory/specs/integration-contracts/unity-mcp-routing.md`:
+- `gi/tools/unity-mcp-router.mjs`: workspace gate for the official Unity MCP backend.
+- `gi/tools/verify-unity-mcp.mjs`: bounded read-only initialize/tool-discovery probe.
+- `gi/docs/unity-mcp-router.md`: setup lifecycle, authorization, opt-outs, and limits.
+- `gi/tools/project-memory/specs/integration-contracts/unity-mcp-routing.md`:
   routing, provisioning ownership, and verification contract.
 
-- `tools/install-instruction-kit.ps1`: portable deterministic installer that
+- `gi/tools/install-instruction-kit.ps1`: portable deterministic installer that
   resolves supported GI sources and creates missing project-local instruction
   files without changing Git configuration.
-- `tools/get-gi-context.ps1`: one-call context builder for staged update status,
+- `gi/tools/get-gi-context.ps1`: one-call context builder for staged update status,
   lazy command routing, and hard-capped `gi start` restoration of project rules,
   preferences, canonical handoff, Git state, runbook hints, and memory search;
   update-check failures stop packet assembly.
-- `.codex/hooks.json`, `tools/invoke-gi-lifecycle-hook.ps1`: native automatic
+- `.codex/hooks.json`, `gi/tools/invoke-gi-lifecycle-hook.ps1`: native automatic
   mandatory context, service-message forwarding, and quiet completion checks;
-  `docs/gi-lifecycle-hooks.md` owns
+  `gi/docs/gi-lifecycle-hooks.md` owns
   activation, trust, evidence, and limits.
-- `tools/test-gi-lifecycle-hooks.ps1`: protocol and failure regression checks.
+- `gi/tools/test-gi-lifecycle-hooks.ps1`: protocol and failure regression checks.
 - `.opencode/plugins/gi-lifecycle.js`: OpenCode 1.x adapter for the shared GI
-  engine; `docs/gi-opencode-hooks.md` covers activation, compatibility and limits.
+  engine; `gi/docs/gi-opencode-hooks.md` covers activation, compatibility and limits.
 - `tests/test_opencode_gi_hooks.mjs`, `tests/test_opencode_gi_live.mjs`: adapter
   quiet-success/failure contracts and real OpenCode response-loop verification.
-- `tools/test-gi-lifecycle-hooks-live.ps1`: real Codex test deliberately omitting
+- `gi/tools/test-gi-lifecycle-hooks-live.ps1`: real Codex test deliberately omitting
   manual Complete and all model tool calls.
-- `tools/resolve-gi-command.ps1`: returns one selected GI command contract and
+- `gi/tools/resolve-gi-command.ps1`: returns one selected GI command contract and
   its mandatory context files as a bounded context packet.
-- `tools/test-instruction-kit-bootstrap.ps1`: regression checks for full URL,
+- `gi/tools/test-instruction-kit-bootstrap.ps1`: regression checks for full URL,
   short repository, Markdown-link, and local-checkout bootstrap forms.
-- `tools/test-gi-context-routing.ps1`: regression checks for alias precedence,
+- `gi/tools/test-gi-context-routing.ps1`: regression checks for alias precedence,
   routed context, command-index budget, and staged update checks.
 
 ## Core Playbooks
@@ -107,136 +107,136 @@ Reusable instructions in this repository are grouped by job.
 
 ## Patterns
 
-- `patterns/AGENTS_RUNTIME/20-unity-projects.md`: official Unity CLI/Pipeline
+- `gi/patterns/AGENTS_RUNTIME/20-unity-projects.md`: official Unity CLI/Pipeline
   tooling, live MCP and chat verification, target identity, and diagnostics.
-- `patterns/AGENTS_RUNTIME/`: task-routed runtime modules used by compact root
+- `gi/patterns/AGENTS_RUNTIME/`: task-routed runtime modules used by compact root
   and copied `AGENTS.md` entrypoints. Startup/scope, config/task-manager/sprint,
   and operation families use focused 07/08/09 modules; the older combined files
   remain compatibility indexes without operational rules.
-- `patterns/AGENTS_RUNTIME/07-startup.md`: first-task update, goal, restore,
+- `gi/patterns/AGENTS_RUNTIME/07-startup.md`: first-task update, goal, restore,
   start/sprint routing, and bootstrap rules.
-- `patterns/AGENTS_RUNTIME/07-scope-and-evidence.md`: bug/PDF evidence,
+- `gi/patterns/AGENTS_RUNTIME/07-scope-and-evidence.md`: bug/PDF evidence,
   filesystem boundaries, cleanup, external paths, and repository scope.
-- `patterns/AGENTS_RUNTIME/08-config-service.md`: project config-service
+- `gi/patterns/AGENTS_RUNTIME/08-config-service.md`: project config-service
   toggles, discovery, contract lookup, and port-registration rules.
-- `patterns/AGENTS_RUNTIME/08-task-manager.md`: task-manager capability,
+- `gi/patterns/AGENTS_RUNTIME/08-task-manager.md`: task-manager capability,
   active-task, test, sprint, and plan-sync contracts.
-- `patterns/AGENTS_RUNTIME/08-sprint.md`: manager-backed and explicitly local
+- `gi/patterns/AGENTS_RUNTIME/08-sprint.md`: manager-backed and explicitly local
   sprint execution rules.
-- `patterns/AGENTS_RUNTIME/09-production.md`: development-to-production service
+- `gi/patterns/AGENTS_RUNTIME/09-production.md`: development-to-production service
   publication contract.
-- `patterns/AGENTS_RUNTIME/09-deploy-gateway.md`: DevOps ownership and deploy
+- `gi/patterns/AGENTS_RUNTIME/09-deploy-gateway.md`: DevOps ownership and deploy
   gateway selection/verification rules.
-- `patterns/AGENTS_RUNTIME/09-ftp.md`: FTP/FTPS/SFTP configuration and upload
+- `gi/patterns/AGENTS_RUNTIME/09-ftp.md`: FTP/FTPS/SFTP configuration and upload
   workflow.
-- `patterns/AGENTS_RUNTIME/09-runtime-and-defaults.md`: restart, Docker,
+- `gi/patterns/AGENTS_RUNTIME/09-runtime-and-defaults.md`: restart, Docker,
   first-launch, and default-reset operations.
-- `patterns/AGENTS_RUNTIME/09-testing.md`: shared tester information/start,
+- `gi/patterns/AGENTS_RUNTIME/09-testing.md`: shared tester information/start,
   local scenario discovery, authorization, checkpoints, evidence, and restoration.
-- `patterns/AGENTS_RUNTIME/09-full-testing.md`: explicit full-system verification
+- `gi/patterns/AGENTS_RUNTIME/09-full-testing.md`: explicit full-system verification
   with documented reset and live-surface requirements.
-- `patterns/AGENTS_RUNTIME/09-build-and-install.md`: project build/rebuild and
+- `gi/patterns/AGENTS_RUNTIME/09-build-and-install.md`: project build/rebuild and
   installer packaging operations, dedicated ignored output directories, and
   clean-checkout build verification.
-- `patterns/AGENTS_RUNTIME/09-project-memory-operations.md`: SQL/vector/RAG and
+- `gi/patterns/AGENTS_RUNTIME/09-project-memory-operations.md`: SQL/vector/RAG and
   project-memory rebuild/inspection operations.
-- `patterns/AGENT_EXPERIENCE_SQLITE.md`: local SQLite memory/index pattern for
+- `gi/patterns/AGENT_EXPERIENCE_SQLITE.md`: local SQLite memory/index pattern for
   AI-agent experience, with Markdown export for review.
-- `patterns/AGENT_HARNESS_RUNTIME.md`: runtime pattern for building or auditing
+- `gi/patterns/AGENT_HARNESS_RUNTIME.md`: runtime pattern for building or auditing
   model-tool-observation loops, tool permissions, compaction, connectors, evals,
   and production agent harnesses.
-- `patterns/AGENT_ROLE_OFFICE.md`: extensible specialist-role office pattern
+- `gi/patterns/AGENT_ROLE_OFFICE.md`: extensible specialist-role office pattern
   for routing work through narrow professional lenses such as product owner,
   tech lead, C#/.NET backend, frontend, UI/UX design, visual art, QA,
   DevOps/release, security, and documentation.
-- `patterns/AI_ENGINEERING_BENCHMARKS.md`: benchmark pattern for proving AI
+- `gi/patterns/AI_ENGINEERING_BENCHMARKS.md`: benchmark pattern for proving AI
   engineering cost reduction while preserving task quality.
-- `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`: architecture and code-quality
+- `gi/patterns/ARCHITECTURE_AND_CODE_QUALITY.md`: architecture and code-quality
   baseline for design principles across paradigms, component systems, quality
   criteria, interfaces/adapters/contracts, and verification.
-- `patterns/MODULAR_SERVICE_ENGINEERING.md`: system map, module passports,
+- `gi/patterns/MODULAR_SERVICE_ENGINEERING.md`: system map, module passports,
   public contracts, agent coordination, integration checks, and module evolution
   for large services.
-- `patterns/API_KEY_SECRET_SAFETY.md`: API-key and secret-safety rules for
+- `gi/patterns/API_KEY_SECRET_SAFETY.md`: API-key and secret-safety rules for
   keeping credentials out of code, client bundles, logs, generated artifacts,
   and project memory; separating dev/staging/prod credentials; using managed
   production secret stores; rotating leaks; monitoring usage; and applying
   provider-supported scoping and network restrictions.
-- `patterns/COHERENT_BATCH_VERIFICATION.md`: batch-completion rules for
+- `gi/patterns/COHERENT_BATCH_VERIFICATION.md`: batch-completion rules for
   source-of-truth consistency, durable memory writeback, scoped diffs, and
   evidence-backed checks.
-- `patterns/CODE_INTELLIGENCE_ADAPTERS.md`: optional federation contract for
+- `gi/patterns/CODE_INTELLIGENCE_ADAPTERS.md`: optional federation contract for
   symbol/call graphs, Git risk, and code health while project memory remains
   authoritative for specifications and decisions.
-- `patterns/TECHNOLOGY_STACK_INVENTORY.md`: project-memory rules for keeping a
+- `gi/patterns/TECHNOLOGY_STACK_INVENTORY.md`: project-memory rules for keeping a
   verified technology stack inventory with languages, runtimes, frameworks,
   package managers, build/test tools, storage, services, commands, evidence,
   and gaps.
-- `patterns/CONFIGURATION_BOUNDARIES.md`: configuration-boundary rules for
+- `gi/patterns/CONFIGURATION_BOUNDARIES.md`: configuration-boundary rules for
   keeping deploy, user, runtime, machine, service, credential, path,
   feature-flag, and operational values out of application logic.
-- `patterns/DEVELOPMENT_TOOL_PRODUCT_BOUNDARIES.md`: rules for keeping
+- `gi/patterns/DEVELOPMENT_TOOL_PRODUCT_BOUNDARIES.md`: rules for keeping
   orchestrators, task managers, agent harnesses, generators, workflow logs,
   scaffolding tools, and tooling folders product-agnostic, free of demo
   hard-code, separate from generated outputs, and architected with clear
   SOLID/module boundaries.
-- `patterns/EXTERNAL_DOCUMENTATION_RETRIEVAL.md`: rules for using Context7 or
+- `gi/patterns/EXTERNAL_DOCUMENTATION_RETRIEVAL.md`: rules for using Context7 or
   similar external current-docs retrieval tools without leaking private project
   data or replacing project memory and official sources.
-- `patterns/FIRST_MESSAGE_HANDLING.md`: first-message title detection and shared
+- `gi/patterns/FIRST_MESSAGE_HANDLING.md`: first-message title detection and shared
   instruction bootstrap behavior.
-- `patterns/FEATURE_WORKFLOW_CONTRACTS.md`: project-local contracts for agreed
+- `gi/patterns/FEATURE_WORKFLOW_CONTRACTS.md`: project-local contracts for agreed
   feature workflows, branching states, background work, and user-visible
   behavior guarantees.
-- `patterns/FULL_RAG_AGENT_PLATFORM.md`: architecture pattern for a LangGraph
+- `gi/patterns/FULL_RAG_AGENT_PLATFORM.md`: architecture pattern for a LangGraph
   agent platform with structured memory, semantic retrieval, tracing, evals,
   and optional n8n automation.
-- `patterns/GIT_WORKFLOW.md`: git policy, explicit commit requests, dirty
+- `gi/patterns/GIT_WORKFLOW.md`: git policy, explicit commit requests, dirty
   worktrees, and commit-message language preferences.
-- `patterns/GI_COMMAND_CONTRACTS.md`: detailed command wording retained for
+- `gi/patterns/GI_COMMAND_CONTRACTS.md`: detailed command wording retained for
   maintenance reference; runtime commands use the route manifest and routed
   modules instead of loading this file wholesale.
-- `patterns/INSTRUCTION_KIT_MIGRATIONS.md`: migration-style update workflow for
+- `gi/patterns/INSTRUCTION_KIT_MIGRATIONS.md`: migration-style update workflow for
   copied project instruction kits.
-- `patterns/MODEL_ROUTING_AND_COST_CONTROL.md`: model-routing and cost-control
+- `gi/patterns/MODEL_ROUTING_AND_COST_CONTROL.md`: model-routing and cost-control
   pattern for agent applications that use multiple models, tools, RAG, prompt
   caching, and explicit budget limits.
-- `patterns/PROJECT_TESTING_STRATEGY.md`: project-aware testing strategy for
+- `gi/patterns/PROJECT_TESTING_STRATEGY.md`: project-aware testing strategy for
   new features, bug fixes, smoke checks, and release confidence.
-- `patterns/PROJECT_FTP_DEPLOY.md`: project-local FTP/FTPS/SFTP deploy config
+- `gi/patterns/PROJECT_FTP_DEPLOY.md`: project-local FTP/FTPS/SFTP deploy config
   and `gi ftp` upload workflow.
-- `patterns/PROJECT_DEV_PROD_SERVICES.md`: development versus production
+- `gi/patterns/PROJECT_DEV_PROD_SERVICES.md`: development versus production
   service-folder workflow for live online services connected to remote APIs,
   including `gi prod` publication rules.
-- `patterns/PROJECT_DOCUMENTATION_LAYERS.md`: rules for keeping
+- `gi/patterns/PROJECT_DOCUMENTATION_LAYERS.md`: rules for keeping
   human-facing project documentation separate from implementation-driving
   project memory.
-- `patterns/PROJECT_MEMORY_SPECIFICATIONS.md`: portable project-memory
+- `gi/patterns/PROJECT_MEMORY_SPECIFICATIONS.md`: portable project-memory
   specifications for product behavior, feature algorithms, business logic,
   connected-project registers, architecture migrations, and SQL/vector
   activation limits.
-- `patterns/QUERY_PROMPT_NORMALIZATION_BOUNDARIES.md`: rules for keeping
+- `gi/patterns/QUERY_PROMPT_NORMALIZATION_BOUNDARIES.md`: rules for keeping
   translation maps, synonym dictionaries, query expansion, prompt templates,
   ranking thresholds, and model-specific search behavior in resources, config,
   adapters, or retrieval pipelines instead of inline hard-code.
-- `patterns/RAG_SYSTEM_STRUCTURE.md`: expandable RAG structure that separates
+- `gi/patterns/RAG_SYSTEM_STRUCTURE.md`: expandable RAG structure that separates
   source corpus, structured memory, retrieval adapters, context packets,
   tracing, evals, and writeback.
-- `patterns/RAG_STARTUP_FLOW.md`: token-conscious startup retrieval flow for
+- `gi/patterns/RAG_STARTUP_FLOW.md`: token-conscious startup retrieval flow for
   restoring only task-relevant context.
-- `patterns/SEMANTIC_RAG_RETRIEVAL.md`: embedding and semantic retrieval rules
+- `gi/patterns/SEMANTIC_RAG_RETRIEVAL.md`: embedding and semantic retrieval rules
   for chunk export, model metadata, hybrid search, evals, and safety.
-- `patterns/SERVICE_DISCOVERY_CONFIG.md`: config-service bootstrap,
+- `gi/patterns/SERVICE_DISCOVERY_CONFIG.md`: config-service bootstrap,
   service-identity verification, mismatch handling, and local override rules.
-- `patterns/SENIOR_AGENT_ENGINEERING_STANDARD.md`: compact senior-engineering
+- `gi/patterns/SENIOR_AGENT_ENGINEERING_STANDARD.md`: compact senior-engineering
   execution standard that connects context loading, architecture boundaries,
   configuration discipline, coherent batches, verification, project-memory
   updates, and runtime enforcement.
-- `patterns/SHARED_INSTRUCTIONS_BOOTSTRAP.md`: how to deploy local project
+- `gi/patterns/SHARED_INSTRUCTIONS_BOOTSTRAP.md`: how to deploy local project
   instruction files from this shared library when the user provides its path.
-- `patterns/SKILL_MODULES.md`: when to use rules, patterns, templates, or
+- `gi/patterns/SKILL_MODULES.md`: when to use rules, patterns, templates, or
   self-contained skill modules.
-- `patterns/STARTUP_PRODUCT_ENGINEERING.md`: startup-oriented delivery pattern
+- `gi/patterns/STARTUP_PRODUCT_ENGINEERING.md`: startup-oriented delivery pattern
   for business-first product outcomes, deadline-aware implementation,
   pragmatic design, C#/.NET async and concurrency expectations, frontend
   framework discipline, professional English communication, and review focus.
@@ -249,67 +249,67 @@ Reusable instructions in this repository are grouped by job.
 
 ## Templates
 
-- `templates/PROJECT_TESTING.template.md`: optional project-owned testing
+- `gi/templates/PROJECT_TESTING.template.md`: optional project-owned testing
   contract scaffold for scenario selection, local settings, run evidence,
   checkpoints, restoration, and completion gates.
 
-- `templates/AGENTS.template.md`: starter root `AGENTS.md` for a project.
-- `templates/AGENT_RUNBOOK.template.md`: starter project runbook.
-- `templates/AGENT_WORKING_AGREEMENTS.template.md`: starter working agreements.
-- `templates/AI_ENGINEERING_BENCHMARK.template.md`: copyable form for measuring
+- `gi/templates/AGENTS.template.md`: starter root `AGENTS.md` for a project.
+- `gi/templates/AGENT_RUNBOOK.template.md`: starter project runbook.
+- `gi/templates/AGENT_WORKING_AGREEMENTS.template.md`: starter working agreements.
+- `gi/templates/AI_ENGINEERING_BENCHMARK.template.md`: copyable form for measuring
   raw and optimized AI engineering workflows.
-- `templates/check-instruction-kit-updates.template.ps1`: project command for
+- `gi/templates/check-instruction-kit-updates.template.ps1`: project command for
   checking accepted instruction-kit migrations.
-- `templates/config-service-local.template.json`: starter project-local
+- `gi/templates/config-service-local.template.json`: starter project-local
   bootstrap override for the GI config service.
-- `templates/ARCHITECTURE_MIGRATIONS.template.md`: starter project-memory file
+- `gi/templates/ARCHITECTURE_MIGRATIONS.template.md`: starter project-memory file
   for recording major architecture rewrites and platform migrations.
-- `templates/CONNECTED_PROJECTS.template.md`: starter connected-projects
+- `gi/templates/CONNECTED_PROJECTS.template.md`: starter connected-projects
   register for external repositories, services, docs, and upstream tools.
-- `templates/project-memory-README.template.md`: starter memory folder README.
-- `templates/rag-system.template.json`: project-local RAG configuration shape
+- `gi/templates/project-memory-README.template.md`: starter memory folder README.
+- `gi/templates/rag-system.template.json`: project-local RAG configuration shape
   for source groups, exclusions, structured memory, retrieval adapters, context
   packets, optional code intelligence, and writeback.
-- `templates/pending-tasks.template.md`: starter active task checklist.
-- `templates/STUDY_PLAN.template.md`: starter study plan for mapping a project.
-- `templates/agent-start.template.ps1`: compact compatibility wrapper that
+- `gi/templates/pending-tasks.template.md`: starter active task checklist.
+- `gi/templates/STUDY_PLAN.template.md`: starter study plan for mapping a project.
+- `gi/templates/agent-start.template.ps1`: compact compatibility wrapper that
   delegates restore to the one-call context builder and preserves language
   selector switches.
-- `templates/FEATURE_TEST_PLAN.template.md`: copyable plan for verifying a new
+- `gi/templates/FEATURE_TEST_PLAN.template.md`: copyable plan for verifying a new
   feature or risky change.
-- `templates/FEATURE_WORKFLOW_CONTRACT.template.md`: copyable contract for
+- `gi/templates/FEATURE_WORKFLOW_CONTRACT.template.md`: copyable contract for
   documenting a feature's agreed runtime workflow and behavior guarantees.
-- `templates/ftp.local.template.json`: redacted starter shape for a
+- `gi/templates/ftp.local.template.json`: redacted starter shape for a
   project-local `tools/deploy/ftp.local.json` upload config.
-- `templates/git-preferences.template.json`: project-local commit-message
+- `gi/templates/git-preferences.template.json`: project-local commit-message
   language preference defaults.
-- `templates/system-preferences.template.json`: project-local agent working
+- `gi/templates/system-preferences.template.json`: project-local agent working
   language preference defaults.
-- `templates/select-project-language.template.ps1`: interactive project setup
+- `gi/templates/select-project-language.template.ps1`: interactive project setup
   command for ordered language choices covering project working environment,
   commit messages, and tasks.
-- `templates/gitignore-agent-memory.template`: ignore snippet for local agent
+- `gi/templates/gitignore-agent-memory.template`: ignore snippet for local agent
   memory and runtime noise.
-- `templates/instruction-kit.template.json`: copied provenance and local update
+- `gi/templates/instruction-kit.template.json`: copied provenance and local update
   check configuration for project instruction kits.
-- `templates/MODULE_CONTRACT.template.md`: contract for a public module
+- `gi/templates/MODULE_CONTRACT.template.md`: contract for a public module
   interaction, errors, side effects, compatibility, and verification.
-- `templates/MODULE_PASSPORT.template.md`: concise responsibility, ownership,
+- `gi/templates/MODULE_PASSPORT.template.md`: concise responsibility, ownership,
   dependency, runtime, and evidence record for a module.
-- `templates/select-git-commit-languages.template.ps1`: interactive project
+- `gi/templates/select-git-commit-languages.template.ps1`: interactive project
   setup command for commit-message language preferences.
-- `templates/select-system-language.template.ps1`: interactive project setup
+- `gi/templates/select-system-language.template.ps1`: interactive project setup
   command for the agent's user-facing working language.
-- `templates/semantic-retrieval-evals.template.md`: starter eval set for
+- `gi/templates/semantic-retrieval-evals.template.md`: starter eval set for
   semantic and hybrid retrieval quality.
-- `templates/SKILL.template.md`: starter `SKILL.md` for a self-contained agent
+- `gi/templates/SKILL.template.md`: starter `SKILL.md` for a self-contained agent
   skill module.
-- `templates/SUMMARY.template.md`: handoff summary template.
-- `templates/SYSTEM_MAP.template.md`: starter map of product outcome, modules,
+- `gi/templates/SUMMARY.template.md`: handoff summary template.
+- `gi/templates/SYSTEM_MAP.template.md`: starter map of product outcome, modules,
   data owners, interaction edges, and shared rules.
-- `templates/task-managers.template.json`: starter project-local task-manager
+- `gi/templates/task-managers.template.json`: starter project-local task-manager
   configuration for optional plan sync skills.
-- `templates/TECHNOLOGY_STACK.template.md`: starter project-memory technology
+- `gi/templates/TECHNOLOGY_STACK.template.md`: starter project-memory technology
   stack inventory.
 
 ## Update Intake
@@ -337,7 +337,7 @@ Reusable instructions in this repository are grouped by job.
 
 - [2026.10.25.4 migration](migrations/2026.10.25.4__repair_task_review_delivery.md):
   restore task-review delivery skipped by historical checkpoints; enforce
-  forward-only publication with `tools/test-instruction-kit-release.ps1`.
+  forward-only publication with `gi/tools/test-instruction-kit-release.ps1`.
 
 - [2026.10.25.3 migration](migrations/2026.10.25.3__compact_automatic_review_continuation.md):
   compact visible final-review reminders while preserving automatic checks.

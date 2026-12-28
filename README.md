@@ -30,21 +30,21 @@ architecture, and operational details in each project's own documentation.
   Text budgets count CRLF and LF identically after LF normalization; file
   budgets measure normalized UTF-8 bytes and packet budgets measure characters.
   Every work packet starts with the complete mandatory task rules, protected
-  from truncation. [Trusted Codex hooks](docs/gi-lifecycle-hooks.md) reload rules
+  from truncation. [Trusted Codex hooks](gi/docs/gi-lifecycle-hooks.md) reload rules
   on prompts and compaction and run completion checks even when the
   agent skips Complete. Review takes place internally before one final response;
   successful checks create no chat continuation. A native sender hook also
   forwards mandatory rules with
   `create_thread` and `send_message_to_thread`, preserving task and destination.
-  [OpenCode hooks](docs/gi-opencode-hooks.md) use the same engine for system
+  [OpenCode hooks](gi/docs/gi-opencode-hooks.md) use the same engine for system
   context, compaction, task forwarding and review before its response loop exits.
   Hosts without active hooks use
-  `tools/get-gi-context.ps1 -Phase Complete` before final. Ordinary
+  `gi/tools/get-gi-context.ps1 -Phase Complete` before final. Ordinary
   tasks use the helper without a command; GI commands add `-CommandText`.
   Missing rules or insufficient space fail explicitly; limits stay unchanged.
 - Offers templates, checklists, playbooks, and migration metadata so projects
   can adopt and update the instruction kit consistently.
-- Automatically provisions [Unity MCP](docs/unity-mcp-router.md) for Unity
+- Automatically provisions [Unity MCP](gi/docs/unity-mcp-router.md) for Unity
   projects during initialization, updates, and first-session setup on a new
   host, with opt-outs and no Unity backend launches in ordinary projects.
 - Separates human-facing project documentation from durable agent project memory
@@ -67,12 +67,12 @@ General Instructions Library - переносимый, независимый о
 
 - Даёт компактный входной файл `AGENTS.md`, направляющий агента только к
   инструкциям, нужным для текущей задачи.
-- [Hooks Codex](docs/gi-lifecycle-hooks.md) автоматически загружают обязательные
+- [Hooks Codex](gi/docs/gi-lifecycle-hooks.md) автоматически загружают обязательные
   правила и выполняют проверки завершения даже при пропуске `Complete` агентом.
   Содержательная проверка выполняется до единственного итогового ответа;
   успешные автоматические проверки не создают служебных сообщений в чате.
   Нужны доверие проекту и hooks; лимиты контекста остаются прежними.
-- [Hooks OpenCode](docs/gi-opencode-hooks.md) используют тот же механизм GI:
+- [Hooks OpenCode](gi/docs/gi-opencode-hooks.md) используют тот же механизм GI:
   правила, восстановление контекста, передача в `task` и автоматическая проверка
   перед завершением цикла ответа. Проверено на OpenCode 1.15.7.
 - Содержит переиспользуемые правила по безопасности, границам репозитория,
@@ -114,8 +114,8 @@ init <local-general-instructions-checkout>
 ```
 
 Resolve a Markdown link target before classifying the request. Read
-`BOOTSTRAP.md` first, then follow
-`patterns/SHARED_INSTRUCTIONS_BOOTSTRAP.md`. Do not interpret these forms as
+`gi/BOOTSTRAP.md` first, then follow
+`gi/patterns/SHARED_INSTRUCTIONS_BOOTSTRAP.md`. Do not interpret these forms as
 ordinary `git init`, project replacement, Git remote replacement/addition, a
 dependency, submodule, or symlink. The source is portable; the target defaults
 to the current project root and must not depend on a particular drive letter.
@@ -132,59 +132,59 @@ Start with:
 - `VERSION.md` and `CHANGELOG.md`: current accepted instruction-kit version and
   release notes for copied project instruction kits.
 - `AGENTS.md`: compact runtime entrypoint for this repository; use
-  `tools/get-gi-context.ps1` and its routing table to open only the relevant
-  modules under `patterns/AGENTS_RUNTIME/`.
-- `COMMANDS.md`: common commands for using and maintaining the instruction kit.
+  `gi/tools/get-gi-context.ps1` and its routing table to open only the relevant
+  modules under `gi/patterns/AGENTS_RUNTIME/`.
+- `gi/COMMANDS.md`: common commands for using and maintaining the instruction kit.
 - `USER_GUIDE.md`: short user-facing overview of the main rules.
 - `INDEX.md`: catalog of available instructions and templates.
 - `GENERAL_DEVELOPMENT_PLAYBOOK.md`: must-have setup plan for starting and
   maintaining a project with an AI agent.
-- `patterns/GIT_WORKFLOW.md`: reusable git policy and commit-message language
+- `gi/patterns/GIT_WORKFLOW.md`: reusable git policy and commit-message language
   preferences.
-- `patterns/INSTRUCTION_KIT_MIGRATIONS.md`: migration-style update workflow for
+- `gi/patterns/INSTRUCTION_KIT_MIGRATIONS.md`: migration-style update workflow for
   copied project instruction kits.
-- `patterns/FEATURE_WORKFLOW_CONTRACTS.md`: project-local contracts for agreed
+- `gi/patterns/FEATURE_WORKFLOW_CONTRACTS.md`: project-local contracts for agreed
   feature workflows, branching states, background work, and behavior guarantees.
-- `patterns/PROJECT_DOCUMENTATION_LAYERS.md`: separation between user/project
+- `gi/patterns/PROJECT_DOCUMENTATION_LAYERS.md`: separation between user/project
   documentation for overview, functionality, stack, and operations, and
   project-memory specifications for algorithms, business rules, workflows, and
   code-driving contracts.
-- `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`: architecture and code-quality
+- `gi/patterns/ARCHITECTURE_AND_CODE_QUALITY.md`: architecture and code-quality
   baseline for design principles across paradigms, component systems, quality
   criteria, contracts, abstraction discipline, and verification.
-- `patterns/API_KEY_SECRET_SAFETY.md`: API-key and secret-safety rules for
+- `gi/patterns/API_KEY_SECRET_SAFETY.md`: API-key and secret-safety rules for
   credentials in source, config, client bundles, logs, generated artifacts,
   production secret stores, monitoring, rotation, and network restrictions.
-- `patterns/SENIOR_AGENT_ENGINEERING_STANDARD.md`: compact senior-agent
+- `gi/patterns/SENIOR_AGENT_ENGINEERING_STANDARD.md`: compact senior-agent
   execution standard that ties context loading, architecture, configuration,
   verification, risk escalation, and durable project memory into one checklist.
-- `patterns/TECHNOLOGY_STACK_INVENTORY.md`: durable project-memory inventory
+- `gi/patterns/TECHNOLOGY_STACK_INVENTORY.md`: durable project-memory inventory
   for languages, runtimes, frameworks, build/test tools, storage, services, and
   stack evidence.
-- `patterns/DEVELOPMENT_TOOL_PRODUCT_BOUNDARIES.md`: rules for keeping
+- `gi/patterns/DEVELOPMENT_TOOL_PRODUCT_BOUNDARIES.md`: rules for keeping
   orchestrators, task managers, agent harnesses, generators, and workflow logs
   separate from the products they build.
-- `patterns/PROJECT_MEMORY_SPECIFICATIONS.md`: durable, platform-neutral
+- `gi/patterns/PROJECT_MEMORY_SPECIFICATIONS.md`: durable, platform-neutral
   project-memory specifications for features, business logic, architecture
   migrations, and retrieval activation limits.
-- `patterns/QUERY_PROMPT_NORMALIZATION_BOUNDARIES.md`: rules for keeping
+- `gi/patterns/QUERY_PROMPT_NORMALIZATION_BOUNDARIES.md`: rules for keeping
   translation maps, synonym dictionaries, prompt expansions, and model-specific
   query/ranking behavior out of inline application hard-code.
-- `patterns/RAG_SYSTEM_STRUCTURE.md`: expandable RAG structure for project
+- `gi/patterns/RAG_SYSTEM_STRUCTURE.md`: expandable RAG structure for project
   memory, source indexing, retrieval adapters, context packets, and writeback.
-- `patterns/CODE_INTELLIGENCE_ADAPTERS.md`: optional provider-neutral layer for
+- `gi/patterns/CODE_INTELLIGENCE_ADAPTERS.md`: optional provider-neutral layer for
   symbols, call/dependency graphs, Git risk, and code health without replacing
   project memory; Repowise is the first tested adapter.
-- `patterns/SEMANTIC_RAG_RETRIEVAL.md`: embedding and semantic retrieval rules
+- `gi/patterns/SEMANTIC_RAG_RETRIEVAL.md`: embedding and semantic retrieval rules
   for chunk export, hybrid search, evals, and safety.
-- `tools/project-memory/build_chroma_index.py`: optional local Chroma adapter
+- `gi/tools/project-memory/build_chroma_index.py`: optional local Chroma adapter
   for semantic retrieval from exported chunks.
-- `tools/project-memory/code_intelligence.py`: stdlib-only local MCP bridge with
+- `gi/tools/project-memory/code_intelligence.py`: stdlib-only local MCP bridge with
   tool allowlists and Git freshness reporting.
-- `patterns/SKILL_MODULES.md`: guidance for reusable agent skill modules.
+- `gi/patterns/SKILL_MODULES.md`: guidance for reusable agent skill modules.
 - `migrations/`: accepted ordered migrations for updating copied instruction
   kits.
-- `templates/`: starter files to copy into project repositories.
+- `gi/templates/`: starter files to copy into project repositories.
 - `checklists/`: short operational checklists.
 - `updates/`: maintenance-only dated recommendations for this repository.
   External projects should not read this folder during startup.

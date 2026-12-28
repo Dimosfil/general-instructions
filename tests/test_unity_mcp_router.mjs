@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { findUnityProject } from '../tools/unity-mcp-router.mjs';
+import { findUnityProject } from '../gi/tools/unity-mcp-router.mjs';
 
-const router = fileURLToPath(new URL('../tools/unity-mcp-router.mjs', import.meta.url));
+const router = fileURLToPath(new URL('../gi/tools/unity-mcp-router.mjs', import.meta.url));
 const requests = [
   { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'router-test', version: '1' } } },
   { jsonrpc: '2.0', method: 'notifications/initialized' },

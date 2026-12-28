@@ -20,7 +20,7 @@ missing, stop and report the exact blocker.
 ## Core Workflow
 
 1. Confirm the current project root and read project instructions first.
-2. Read `tools/project-memory/task-managers.json` if it exists.
+2. Read `gi/tools/project-memory/task-managers.json` if it exists.
 3. If no manager is configured, ask the user to choose from available manager
    adapters or choose "none".
 4. For each selected or configured manager, store the manager name or service id
@@ -89,7 +89,7 @@ be mapped.
 
 ## Project Configuration
 
-Use `tools/project-memory/task-managers.json` as the project-owned config. Keep
+Use `gi/tools/project-memory/task-managers.json` as the project-owned config. Keep
 secrets out of this file; store only manager names, enabled flags, workspace or
 project identifiers, and non-secret sync preferences.
 
@@ -123,7 +123,7 @@ Expected shape:
 When the user runs `gi tm`:
 
 1. Stay in the current project root.
-2. Check `tools/project-memory/task-managers.json`.
+2. Check `gi/tools/project-memory/task-managers.json`.
 3. If enabled managers exist, update the project task-manager skill/config from
    the shared instruction kit when a newer migration is available, then report
    the connected managers and next available sync action.
@@ -136,7 +136,7 @@ When the user runs `gi tm`:
    control and label onto separate lines. Never emit a standalone checkbox line
    followed by a separate numbered label line.
 5. After the user chooses managers, create or update
-   `tools/project-memory/task-managers.json` from the shared template.
+   `gi/tools/project-memory/task-managers.json` from the shared template.
 6. Do not finish manager setup with required project fields left as `TODO`. Ask
    for missing values before reporting setup complete.
 7. Resolve the selected manager service id through config-service and verify the
@@ -157,7 +157,7 @@ Choose task-manager adapters for plan sync:
 
 When the user runs `gi план`, `gi post plan`, or an equivalent send-plan command:
 
-1. Read `tools/project-memory/task-managers.json`.
+1. Read `gi/tools/project-memory/task-managers.json`.
 2. If no manager is enabled, run the same manager selection flow as `gi tm`.
 3. If a configured manager has missing required connection fields, ask for them
    and update the config before sending.
@@ -186,7 +186,7 @@ When the user runs `gi manager test`, `gi tm test`, `gi манагер тест`
 `gi менеджер тест`, or an equivalent task-manager test command:
 
 1. Stay in the current project root.
-2. Read `tools/project-memory/task-managers.json`.
+2. Read `gi/tools/project-memory/task-managers.json`.
 3. If no manager is enabled, run the same manager selection flow as `gi tm`.
 4. Resolve the current manager service id through config-service, read
    `endpoints.contract`, and use `endpoints.api` for operations.
@@ -218,7 +218,7 @@ or an equivalent command to get work from the manager:
 
 1. Stay in the current project root.
 2. Read configured task managers from
-   `tools/project-memory/task-managers.json`.
+   `gi/tools/project-memory/task-managers.json`.
 3. Resolve the enabled manager service id through config-service, read
    `endpoints.contract`, and use `endpoints.api` for operations.
 4. Verify the contract documents active-task or next-task lookup, task start or
@@ -249,7 +249,7 @@ or an equivalent command to add a sprint to the manager:
 
 1. Stay in the current project root.
 2. Read configured task managers from
-   `tools/project-memory/task-managers.json`.
+   `gi/tools/project-memory/task-managers.json`.
 3. Resolve the enabled manager service id through config-service, read
    `endpoints.contract`, and use `endpoints.api` for operations.
 4. Verify the contract documents sprint/cycle creation, executable plan
@@ -281,7 +281,7 @@ start-active-sprint command:
    continue through the configured task-manager workflow instead of stopping
    after generic startup restore.
 3. Read configured task managers from
-   `tools/project-memory/task-managers.json`.
+   `gi/tools/project-memory/task-managers.json`.
 4. Use the enabled manager's sprint workflow to find the active sprint.
 5. Verify the manager supports active sprint lookup and task completion for the
    requested workflow. If those capabilities are missing, report the endpoint

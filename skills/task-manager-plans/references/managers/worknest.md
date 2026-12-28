@@ -5,7 +5,7 @@ the user explicitly asks to connect WorkNest.
 
 ## Configuration
 
-Store non-secret WorkNest settings in `tools/project-memory/task-managers.json`:
+Store non-secret WorkNest settings in `gi/tools/project-memory/task-managers.json`:
 
 - `id`: `worknest`
 - `enabled`: `true` or `false`
@@ -27,7 +27,7 @@ project memory when the service is registered in config-service.
 Local project memory may name WorkNest with `service_id: "worknest"` and a
 default project such as `worknest-core`. Historical local URLs such as
 `http://127.0.0.1:4190` or startup commands such as
-`tools/start-worknest.ps1 -IncludeAgent -SkipWeb` are only operator context.
+`gi/tools/start-worknest.ps1 -IncludeAgent -SkipWeb` are only operator context.
 External agents must resolve the current WorkNest API URL through
 config-service before every workflow instead of treating a remembered URL as
 canonical.

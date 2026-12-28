@@ -32,7 +32,7 @@ export default async function GiLifecycle({ client, directory }) {
     };
     const result = await new Promise((resolve, reject) => {
       const process = spawn(globalThis.process.env.GI_PWSH || 'pwsh', [
-        '-NoProfile', '-NonInteractive', '-File', path.join(root, 'tools/invoke-gi-lifecycle-hook.ps1'),
+        '-NoProfile', '-NonInteractive', '-File', path.join(root, 'gi/tools/invoke-gi-lifecycle-hook.ps1'),
       ], { cwd: root, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
       let output = '';
       let hasErrors = false;

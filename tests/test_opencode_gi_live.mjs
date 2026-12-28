@@ -21,7 +21,7 @@ test('real OpenCode 1.15.7 completes once without a routine GI chat continuation
   });
   // Exercise the actual distribution path, not a hand-assembled plugin fixture.
   execFileSync(process.env.GI_PWSH || 'pwsh', ['-NoProfile', '-NonInteractive', '-File',
-    path.join(source, 'tools/install-instruction-kit.ps1'), '-Source', source,
+    path.join(source, 'gi/tools/install-instruction-kit.ps1'), '-Source', source,
     '-SourceRoot', source, '-TargetPath', root], { stdio: 'pipe' });
   await appendFile(path.join(root, '.gitignore'), '\n.isolated/\n');
   execFileSync('git', ['init', '--quiet', root]);

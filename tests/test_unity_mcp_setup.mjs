@@ -5,10 +5,10 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { verify } from '../tools/verify-unity-mcp.mjs';
+import { verify } from '../gi/tools/verify-unity-mcp.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const helper = join(root, 'tools', 'ensure-unity-mcp.ps1');
+const helper = join(root, 'gi/tools', 'ensure-unity-mcp.ps1');
 const shell = process.env.GI_TEST_PWSH || 'pwsh';
 const quote = value => "'" + value.replaceAll("'", "''") + "'";
 
@@ -47,7 +47,7 @@ exit 1
 
 function run(ctx, { checkOnly = false, installer = false, failPipeline = false, command } = {}) {
   const invocation = command ?? (installer
-    ? `& ${quote(join(root, 'tools/install-instruction-kit.ps1'))} -Source ${quote(root)} -TargetPath ${quote(ctx.project)} | ConvertTo-Json -Depth 12 -Compress`
+    ? `& ${quote(join(root, 'gi/tools/install-instruction-kit.ps1'))} -Source ${quote(root)} -TargetPath ${quote(ctx.project)} | ConvertTo-Json -Depth 12 -Compress`
     : `& ${quote(helper)} -ProjectPath ${quote(ctx.project)} -NodePath ${quote(process.execPath)} -UnityPath ${quote(ctx.backend)} -SkipLiveCheck ${checkOnly ? '-CheckOnly' : ''} | ConvertTo-Json -Depth 12 -Compress`);
   const result = spawnSync(shell, ['-NoProfile', '-NonInteractive', '-Command', invocation], {
     encoding: 'utf8', timeout: 30000, windowsHide: true,
@@ -65,8 +65,8 @@ test('non-Unity bootstrap copies portable tools without touching client config',
   const result = run(ctx, { installer: true });
   assert.equal(result.unity_mcp.status, 'not_unity');
   assert.equal(existsSync(join(ctx.home, 'config.toml')), false);
-  assert.equal(existsSync(join(ctx.project, 'tools/ensure-unity-mcp.ps1')), true);
-  assert.equal(existsSync(join(ctx.project, 'config/unity-mcp.json')), true);
+  assert.equal(existsSync(join(ctx.project, 'gi/tools/ensure-unity-mcp.ps1')), true);
+  assert.equal(existsSync(join(ctx.project, 'gi/config/unity-mcp.json')), true);
 });
 
 test('fresh host configures once, installs missing Pipeline, and preserves other settings', t => {
@@ -105,8 +105,8 @@ test('custom server and opt-out survive automatic setup', t => {
   assert.equal(conflict.status, 'blocked');
   assert.ok(conflict.blockers.includes('unity_server_conflicts_with_existing_configuration'), JSON.stringify(conflict));
   assert.equal(readFileSync(config, 'utf8'), original);
-  mkdirSync(join(ctx.project, 'tools/project-memory'), { recursive: true });
-  writeFileSync(join(ctx.project, 'tools/project-memory/instruction-kit.json'), '{"unity_mcp":{"enabled":false}}');
+  mkdirSync(join(ctx.project, 'gi/tools/project-memory'), { recursive: true });
+  writeFileSync(join(ctx.project, 'gi/tools/project-memory/instruction-kit.json'), '{"unity_mcp":{"enabled":false}}');
   const bootstrap = run(ctx, { installer: true });
   assert.equal(bootstrap.unity_mcp.status, 'disabled');
   assert.equal(readFileSync(config, 'utf8'), original);
@@ -115,8 +115,8 @@ test('custom server and opt-out survive automatic setup', t => {
 test('a valid project with an empty package manifest receives Pipeline', t => {
   const ctx = context(t);
   writeFileSync(join(ctx.project, 'Packages/manifest.json'), '{"dependencies":{}}');
-  mkdirSync(join(ctx.project, 'tools/project-memory'), { recursive: true });
-  writeFileSync(join(ctx.project, 'tools/project-memory/instruction-kit.json'), '{"unity_mcp":{}}');
+  mkdirSync(join(ctx.project, 'gi/tools/project-memory'), { recursive: true });
+  writeFileSync(join(ctx.project, 'gi/tools/project-memory/instruction-kit.json'), '{"unity_mcp":{}}');
   const result = run(ctx);
   assert.equal(result.configuration, 'verified', JSON.stringify(result));
   assert.equal(result.pipeline, 'present', JSON.stringify(result));
@@ -155,20 +155,20 @@ function Get-Command {
  Microsoft.PowerShell.Core\\Get-Command -Name $Name -ErrorAction SilentlyContinue
 }
 `;
-  const installed = run(ctx, { command: mockDiscovery + `& ${quote(join(root, 'tools/install-instruction-kit.ps1'))} -Source ${quote(root)} -TargetPath ${quote(ctx.project)} | ConvertTo-Json -Depth 12 -Compress` });
+  const installed = run(ctx, { command: mockDiscovery + `& ${quote(join(root, 'gi/tools/install-instruction-kit.ps1'))} -Source ${quote(root)} -TargetPath ${quote(ctx.project)} | ConvertTo-Json -Depth 12 -Compress` });
   assert.equal(installed.unity_mcp.configuration, 'verified', JSON.stringify(installed.unity_mcp));
   assert.equal(installed.unity_mcp.pipeline, 'present');
   const secondHome = join(ctx.temp, 'second-computer');
   mkdirSync(secondHome);
   const second = { ...ctx, home: secondHome };
-  const builder = join(ctx.project, 'tools/get-gi-context.ps1');
+  const builder = join(ctx.project, 'gi/tools/get-gi-context.ps1');
   const command = mockDiscovery + `$packet = & ${quote(builder)} -CommandText 'gi update' | Out-String; [pscustomobject]@{ zeroPending=$packet.Contains('Pending instruction migrations: 0'); setupReported=$packet.Contains('UNITY MCP SETUP'); verified=$packet.Contains('"configuration":"verified"') } | ConvertTo-Json -Compress`;
   const updated = run(second, { command });
   assert.equal(updated.zeroPending, true);
   assert.equal(updated.setupReported, true);
   assert.equal(updated.verified, true);
   assert.equal(existsSync(join(secondHome, 'config.toml')), true);
-  assert.equal(readFileSync(join(secondHome, 'tools/unity-mcp-router.mjs'), 'utf8'), readFileSync(join(root, 'tools/unity-mcp-router.mjs'), 'utf8'));
+  assert.equal(readFileSync(join(secondHome, 'tools/unity-mcp-router.mjs'), 'utf8'), readFileSync(join(root, 'gi/tools/unity-mcp-router.mjs'), 'utf8'));
   const calls = readFileSync(join(secondHome, 'unity-calls.txt'), 'utf8');
   assert.equal(calls.includes('pipeline|install|--project-path'), false);
 });
@@ -199,7 +199,7 @@ createInterface({input:process.stdin}).on('line',line=>{
  process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:r.id,result})+'\\n');
 });
 `);
-  const result = await verify({ router: join(root, 'tools/unity-mcp-router.mjs'), unity: process.execPath, project: ctx.project, timeout: 4000 });
+  const result = await verify({ router: join(root, 'gi/tools/unity-mcp-router.mjs'), unity: process.execPath, project: ctx.project, timeout: 4000 });
   assert.equal(result.initialize, true);
   assert.equal(result.tool_count, 1);
   assert.equal(result.live_editor_state, 'not_verified');

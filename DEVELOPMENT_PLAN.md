@@ -26,19 +26,19 @@ sync risk and makes maintenance expensive.
 
 Proposed approach:
 
-- Audit all rules across `AGENTS.md`, `COMMANDS.md`,
-  `GENERAL_DEVELOPMENT_PLAYBOOK.md`, `patterns/`, and `templates/`.
+- Audit all rules across `AGENTS.md`, `gi/COMMANDS.md`,
+  `GENERAL_DEVELOPMENT_PLAYBOOK.md`, `gi/patterns/`, and `gi/templates/`.
 - Define an authoritative source for each rule group.
 - Cross-reference instead of duplicating. Remove redundant paragraphs.
 - Keep templates lightweight (starter-only) with references to shared rules.
-- Ensure `COMMANDS.md` stays a command reference, not a policy document.
+- Ensure `gi/COMMANDS.md` stays a command reference, not a policy document.
 
 ### Clean Up Development Artifacts
 
 Status: implemented 2026-05-19
 
-- Removed stale handoff summaries from `tools/summary/`.
-- Check `tools/project-memory/pending-tasks.md` for completed vs dangling
+- Removed stale handoff summaries from `gi/tools/summary/`.
+- Check `gi/tools/project-memory/pending-tasks.md` for completed vs dangling
   items and update status.
 
 ### Evaluate User Guide Naming Convention
@@ -52,7 +52,7 @@ either renaming to `USER_GUIDE.ru.md` or maintaining a bilingual file pair.
 
 Status: planned
 
-`templates/AGENTS.template.md` was 203 lines, mostly duplicated rules of which
+`gi/templates/AGENTS.template.md` was 203 lines, mostly duplicated rules of which
 ~67 lines were removed. Audit other templates (`AGENT_RUNBOOK.template.md`,
 `AGENT_WORKING_AGREEMENTS.template.md`) for similar bloat.
 

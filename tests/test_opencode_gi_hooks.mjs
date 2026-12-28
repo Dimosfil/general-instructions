@@ -25,9 +25,9 @@ function fixtureGit(args) {
 
 const source = fileURLToPath(new URL('../', import.meta.url));
 const files = [
-  '.opencode/plugins/gi-lifecycle.js', 'tools/invoke-gi-lifecycle-hook.ps1',
-  'tools/get-gi-context.ps1', 'config/gi-context-budgets.json',
-  'patterns/AGENTS_RUNTIME/03-rule-precedence.md',
+  '.opencode/plugins/gi-lifecycle.js', 'gi/tools/invoke-gi-lifecycle-hook.ps1',
+  'gi/tools/get-gi-context.ps1', 'gi/config/gi-context-budgets.json',
+  'gi/patterns/AGENTS_RUNTIME/03-rule-precedence.md',
 ];
 
 async function fixture(t) {
@@ -127,7 +127,7 @@ test('OpenCode fails visibly and finitely on bad checks; missing rules deny task
   await f.finish();
   await assert.rejects(f.finish(), /unverified/);
   assert.equal(f.reviews.length, 3);
-  await rm(path.join(f.root, 'tools/get-gi-context.ps1'));
+  await rm(path.join(f.root, 'gi/tools/get-gi-context.ps1'));
   await assert.rejects(f.hooks['tool.execute.before']({ sessionID: f.sessionID, tool: 'task' }, { args: { prompt: 'private' } }), /unverified/);
   await assert.rejects(f.hooks['experimental.chat.system.transform']({ sessionID: f.sessionID }, { system: [] }), /unverified/);
 });

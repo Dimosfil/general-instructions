@@ -8,7 +8,7 @@
 - Здесь хранятся общие инструкции, шаблоны, playbook'и и правила для AI-агентов.
 - Инструкции должны быть пригодны для разных проектов.
 - Конкретика одного проекта хранится в его собственных `AGENTS.md`, runbook или
-  `tools/project-memory/`.
+  `gi/tools/project-memory/`.
 
 ## Старт работы агента
 
@@ -68,7 +68,7 @@
 
 ## Project Memory
 
-- В проектах рекомендуется папка `tools/project-memory/`.
+- В проектах рекомендуется папка `gi/tools/project-memory/`.
 - Важные findings нужно записывать локально, не только в чат.
 - Handoff summary нужен для передачи состояния между сессиями.
 - Долгоживущие знания хранятся в project memory notes.
@@ -77,7 +77,7 @@
 
 - SQLite используется как локальная память и индекс агента, не как база данных
   приложения.
-- Рекомендуемый путь: `tools/project-memory/project_memory.sqlite`.
+- Рекомендуемый путь: `gi/tools/project-memory/project_memory.sqlite`.
 - `.sqlite` обычно является local/generated файлом и не коммитится.
 - Коммитятся scripts, schema/docs и Markdown exports.
 - В память можно сохранять verified facts, symbols, references, commands,
@@ -99,19 +99,19 @@
 
 ## Шаблоны
 
-- `templates/AGENTS.template.md`: стартовый `AGENTS.md` для проекта.
-- `templates/AGENT_RUNBOOK.template.md`: runbook проекта.
-- `templates/AGENT_WORKING_AGREEMENTS.template.md`: рабочие соглашения.
-- `patterns/GIT_WORKFLOW.md`, `templates/git-preferences.template.json` и
-  `templates/select-git-commit-languages.template.ps1`: политика Git и выбор
+- `gi/templates/AGENTS.template.md`: стартовый `AGENTS.md` для проекта.
+- `gi/templates/AGENT_RUNBOOK.template.md`: runbook проекта.
+- `gi/templates/AGENT_WORKING_AGREEMENTS.template.md`: рабочие соглашения.
+- `gi/patterns/GIT_WORKFLOW.md`, `gi/templates/git-preferences.template.json` и
+  `gi/templates/select-git-commit-languages.template.ps1`: политика Git и выбор
   языков для commit messages.
-- `patterns/INSTRUCTION_KIT_MIGRATIONS.md`,
-  `templates/check-instruction-kit-updates.template.ps1` и `migrations/`:
+- `gi/patterns/INSTRUCTION_KIT_MIGRATIONS.md`,
+  `gi/templates/check-instruction-kit-updates.template.ps1` и `migrations/`:
   обновление скопированных инструкций по принципу миграций.
-- `patterns/SKILL_MODULES.md` и `templates/SKILL.template.md`: когда отдельную
+- `gi/patterns/SKILL_MODULES.md` и `gi/templates/SKILL.template.md`: когда отдельную
   возможность лучше оформить как reusable skill.
-- `templates/project-memory-README.template.md`: описание project memory.
-- `templates/STUDY_PLAN.template.md`: план изучения проекта.
+- `gi/templates/project-memory-README.template.md`: описание project memory.
+- `gi/templates/STUDY_PLAN.template.md`: план изучения проекта.
 
 ## Обновления из проектов
 
