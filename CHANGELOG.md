@@ -2,6 +2,13 @@
 
 Accepted changes for the shared instruction library.
 
+## 2026.12.28
+
+- Critical warning for projects that installed the withdrawn GI version
+  `2026.12.28.1`. Preserve existing files and check project progress before
+  any manual recovery. This notice does not move or repair files.
+  Migration `2026.12.28.2__critical_warning_for_2026_12_28_1`.
+
 ## 2026.12.15
 
 - Verify the first path before replication and require independent clearance
