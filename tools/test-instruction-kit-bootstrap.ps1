@@ -378,11 +378,35 @@ try {
         $installedRules = [System.IO.File]::ReadAllText((Join-Path $target 'patterns/AGENTS_RUNTIME/03-rule-precedence.md')).Replace("`r`n", "`n").TrimEnd()
         if (-not $contextOutput.Contains($installedRules)) { throw 'Installed work context omitted mandatory task rules.' }
         $installedEntry = [System.IO.File]::ReadAllText((Join-Path $target 'AGENTS.md'))
-        if (-not $installedEntry.Contains('-Phase Complete')) { throw 'Installed entrypoint omitted completion-phase invocation.' }
+        $managed = [regex]::Matches($installedEntry, '(?s)<!--gi-->(.*?)<!--/gi-->')
+        if ($managed.Count -ne 1) { throw 'Expected a single managed entry block.' }
+        $sourceEntry = [IO.File]::ReadAllText((Join-Path $repoRoot 'AGENTS.md')).Replace("`r`n","`n")
+        $block = $managed[0].Groups[1].Value.Replace("`r`n","`n").Trim()
+        if (!$sourceEntry.Contains($block)) { throw 'Source and installed entry rules diverged.' }
+        foreach ($needle in @('Even without hooks','patterns/AGENTS_RUNTIME/09-analytics.md',
+            'search prior work','docs/analytics/INDEX.md','save and verify substantive new results',
+            'Respect no-save, read-only and privacy','pwsh -NoProfile -File ./tools/get-gi-context.ps1',
+            '-Phase Complete','never for ordinary questions')) {
+            if (!$block.Contains($needle)) { throw "Missing hook-independent instruction: $needle" }
+        }
+        if (!(Test-Path -LiteralPath (Join-Path $target 'patterns/AGENTS_RUNTIME/09-analytics.md') -PathType Leaf)) {
+            throw 'Missing analytics rule referenced by AGENTS.md.'
+        }
         $completionContext = (& (Join-Path $target 'tools/get-gi-context.ps1') -Phase Complete | Out-String).Replace("`r`n", "`n")
         if (-not $completionContext.Contains($installedRules) -or $completionContext.Contains('GI UPDATE STATUS')) { throw 'Installed completion phase omitted rules or ran startup.' }
         if ($completionContext.Length -gt [int]$contextBudgets.route_packet_default_max_chars) { throw 'Installed completion phase exceeded its unchanged budget.' }
-        $entryBeforeReinstall = [System.IO.File]::ReadAllText((Join-Path $target 'AGENTS.md'))
+        $entryBeforeReinstall = $installedEntry
+        if ($index -eq 2) {
+            # Refresh an old managed block in place without touching either neighbor.
+            $path = Join-Path $target 'AGENTS.md'
+            [IO.File]::WriteAllText($path, "# Local policy`n<!--gi-->`nold startup`n<!--/gi-->`nLocal footer")
+            & $installer -Source $forms[$index] -SourceRoot $repoRoot -TargetPath $target | Out-Null
+            $entryBeforeReinstall = [IO.File]::ReadAllText($path)
+            $expected = $managed[0].Value.Replace("`r`n","`n")
+            if ($entryBeforeReinstall -cne "# Local policy`n$expected`nLocal footer") {
+                throw 'Managed block upgrade left stale rules or changed local instructions.'
+            }
+        }
         $hooksBeforeReinstall = [System.IO.File]::ReadAllText((Join-Path $target '.codex/hooks.json'))
         $openCodeBeforeReinstall = [System.IO.File]::ReadAllText((Join-Path $target '.opencode/plugins/gi-lifecycle.js'))
         & $installer -Source $forms[$index] -SourceRoot $repoRoot -TargetPath $target | Out-Null

@@ -196,6 +196,12 @@ results without a command or code changes. Use the approved project location,
 defaulting to a topic file and linked catalog in docs/analytics/. Keep dated
 scenarios and corrections. Research alone leaves gi start unchanged.
 
+AGENTS.md requires this directly even without hooks. When hook delivery is
+absent or uncertain, run tools/get-gi-context.ps1 before work and with
+-Phase Complete before the final answer. Ordinary questions need no
+-CommandText. The host must load project instructions and allow project
+writes. The agent performs the lookup and verifies the saved topic and index.
+
 **ги аналитика** (also **ги анал**, **ги аналит**, **gi analytics**) lists
 topics. Append a topic to read it, or use **ги анал продолжим Расходы** to
 return to its open question. **проверь** audits without editing. **сохрани**

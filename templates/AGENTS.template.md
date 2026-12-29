@@ -25,9 +25,18 @@ TODO: describe the product, users, and primary runtime surface.
 - Before replication or handoff follow Pilot And Independent Review in
   `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`. A pending review is not clearance.
 - Verify the full task, report gaps, and agree material complexity first.
-- Active GI hooks load rules; successful checks are silent. Review before final.
-  Otherwise run `tools/get-gi-context.ps1` before work and `-Phase Complete`
-  before final. Apply its rules; load failure blocks completion.
+- Even without hooks, code or a GI command, before any analysis or comparison
+  read `patterns/AGENTS_RUNTIME/09-analytics.md` and search prior work in
+  project research (default `docs/analytics/INDEX.md` and topic files).
+  Before replying, save and verify substantive new results in the topic
+  and index. Preserve history. Leave handoffs unchanged for research alone.
+  Respect no-save, read-only and privacy. Skip repeats. Report access failures.
+- Unless hook delivery is verified, use PowerShell 7 from project root.
+  Run `pwsh -NoProfile -File ./tools/get-gi-context.ps1` before work and
+  again with `-Phase Complete` before final. Use `-CommandText` for GI routes
+  per `07-startup.md`, never for ordinary questions. Apply the rules.
+  Load failure blocks completion.
+  Review before final. Successful hooks stay silent.
 <!--/gi-->
 
 ## Rules For Every Task

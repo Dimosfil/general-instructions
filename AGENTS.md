@@ -26,14 +26,22 @@ task-relevant modules under `patterns/AGENTS_RUNTIME/`.
 - Before replication or handoff follow Pilot And Independent Review in
   `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`. A pending review is not clearance.
 - Verify the full task, report gaps, and agree material complexity first.
-- Active GI hooks load rules; successful checks are silent. Review before final.
-  Otherwise run `tools/get-gi-context.ps1` before work and `-Phase Complete`
-  before final. Apply its rules; load failure blocks completion.
+- Even without hooks, code or a GI command, before any analysis or comparison
+  read `patterns/AGENTS_RUNTIME/09-analytics.md` and search prior work in
+  project research (default `docs/analytics/INDEX.md` and topic files).
+  Before replying, save and verify substantive new results in the topic
+  and index. Preserve history. Leave handoffs unchanged for research alone.
+  Respect no-save, read-only and privacy. Skip repeats. Report access failures.
+- Unless hook delivery is verified, use PowerShell 7 from project root.
+  Run `pwsh -NoProfile -File ./tools/get-gi-context.ps1` before work and
+  again with `-Phase Complete` before final. Use `-CommandText` for GI routes
+  per `07-startup.md`, never for ordinary questions. Apply the rules.
+  Load failure blocks completion.
+  Review before final. Successful hooks stay silent.
 - State-changing GI commands must never run from memory. If the context builder,
   route manifest, resolver, or mandatory routed file is missing, stop that
   operation and name the missing path.
-- For broad or cross-topic work, choose every applicable row in the context
-  index and read the sections needed for the current decisions.
+- For broad or cross-topic work use all relevant rows and sections.
 
 ## Core Safety
 
@@ -64,17 +72,16 @@ task-relevant modules under `patterns/AGENTS_RUNTIME/`.
 
 | Situation | Start here |
 | --- | --- |
-| Resume prior work | `07-startup.md` and the requested or latest topic in `tools/summary/`. |
-| Find a module, contract, or business rule | Project README and the relevant specification in `tools/project-memory/`. Use `01-purpose.md` or `02-repository-map.md` for orientation. |
-| Implement, fix, or refactor | The affected contract and owner. Use the Code-Change Gate in `03-rule-precedence.md` and the relevant section of `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`. |
-| Author reusable content or manage context | `04-content-and-authoring.md` or `06-tool-usage-and-token-economy.md`. |
-| Run a test, verify a result, or finish a task | Project runbook and the relevant section of `09-testing.md`, `15-verification.md`, or `15-final-review.md`. Use `09-full-testing.md` for full-system verification. |
-| Operate the project | Pick the matching `08-*.md` for configuration, tasks, or sprints and `09-*.md` for runtime, builds, publication, or memory operations. |
-| Git, Windows, scope, or access | `16-git-policy.md`, `05-windows-command-policy.md`, `07-scope-and-evidence.md`, or `10-private-scope-and-missing-context.md` for the relevant boundary. |
-| Update the kit, use UI, or work on Unity | `14-update-intake.md`, `12-ui-and-focus.md`, or `20-unity-projects.md`. |
+| Resume | `07-startup.md` and requested/latest topic in `tools/summary/`. |
+| Find rules or owners | README, relevant `tools/project-memory/` spec, `01-purpose.md` or `02-repository-map.md`. |
+| Implement, fix, refactor | Contract owner, Code-Change Gate in `03-rule-precedence.md`, `patterns/ARCHITECTURE_AND_CODE_QUALITY.md`. |
+| Author rules or manage context | `04-content-and-authoring.md` or `06-tool-usage-and-token-economy.md`. |
+| Test, verify or finish | Runbook, `09-testing.md`, `15-verification.md`, `15-final-review.md`. Use `09-full-testing.md` for full-system checks. |
+| Operate | `08-*.md` for configuration, tasks and sprints. `09-*.md` for runtime, builds, publication and memory. |
+| Git, Windows, scope or access | `16-git-policy.md`, `05-windows-command-policy.md`, `07-scope-and-evidence.md`, `10-private-scope-and-missing-context.md`. |
+| Kit updates, UI or Unity | `14-update-intake.md`, `12-ui-and-focus.md`, `20-unity-projects.md`. |
 
-Numbered modules are in `patterns/AGENTS_RUNTIME/`. Use its filenames or the
-command route to find a more specific module for other tasks.
+For other tasks use module filenames or the command route.
 
 ## Entrypoints
 

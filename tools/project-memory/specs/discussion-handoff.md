@@ -9,8 +9,11 @@ The builder offers at most 20 matching default catalog lines from a 32768
 character prefix within the section cap, without dereferencing any links.
 The agent checks project conventions, follows relevant authorized evidence
 and handles missing or stale catalog entries. See tools/test-gi-analytics.ps1.
-The mandatory 03 module delivers that trigger through Work, Complete and both
-host adapters. Stop checks cannot infer a decision from a transcript.
+The root AGENTS.md and the installer-managed template block require lookup
+and verified writeback directly. Work and Complete carry the same obligation
+through module 03. Use manual context when hook delivery is unverified.
+Bootstrap tests check fresh, merged and reinstalled instructions. Both
+host adapters can reinforce the rule. Stop checks cannot infer a decision from a transcript.
 No-save, read-only and unchanged state suppress all handoff writes.
 
 tools/get-gi-context.ps1 resolves exact chat input through the route manifest.

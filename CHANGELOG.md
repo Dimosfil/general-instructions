@@ -4,6 +4,10 @@ Accepted changes for the shared instruction library.
 
 ## 2026.12.29
 
+- Require research lookup and verified writeback directly in AGENTS.md
+  when hooks are absent. Specify PowerShell 7 for manual context loading.
+  Migration `2026.12.29.2__analytics_entrypoint`.
+
 - Retrieve and maintain structured project research independently of chat
   handoffs. Add the analytics command and bounded catalog lookup.
   Migration `2026.12.29.1__project_analytics`.
