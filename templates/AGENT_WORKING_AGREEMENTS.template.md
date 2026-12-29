@@ -491,6 +491,9 @@ or:
 - If the user asks to update from a shared instruction library and this project
   has no `tools/project-memory/instruction-kit.json`, treat that as first-time
   instruction bootstrap/init.
+- For both automatic and explicit migration batches use Mandatory Project
+  Preservation in migrations/README.md. Capture the baseline before edits
+  and verify it before recording. Keep local AGENTS.md rules inside markers.
 - Run `gi обновить` quietly by default: do not narrate step-by-step reasoning,
   repeated progress, command transcripts, broad file reads, or full diffs during
   normal successful updates. Apply the update, then report a compact summary

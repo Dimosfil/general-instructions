@@ -1,5 +1,5 @@
 {
-  "instruction_kit_version": "2026.12.29.2",
+  "instruction_kit_version": "2026.12.29.3",
   "source": "https://github.com/Dimosfil/general-instructions.git",
   "installed_at": "TODO",
   "unity_mcp": {
@@ -92,6 +92,7 @@
     "tools/AGENT_WORKING_AGREEMENTS.md",
     "tools/agent-start.ps1",
     "tools/check-instruction-kit-updates.ps1",
+    "tools/gi-progress.ps1",
     "tools/get-gi-context.ps1",
     "tools/ensure-unity-mcp.ps1",
     "tools/unity-mcp-router.mjs",
@@ -118,7 +119,7 @@
   ],
   "migration_state": {
     "schema_version": 2,
-    "applied_through": "2026.12.29.2__analytics_entrypoint",
+    "applied_through": "2026.12.29.3__preserve_project_progress",
     "additional_applied_migrations": [],
     "skipped_migrations": []
   }

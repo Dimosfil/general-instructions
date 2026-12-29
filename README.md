@@ -189,6 +189,14 @@ Start with:
 - `updates/`: maintenance-only dated recommendations for this repository.
   External projects should not read this folder during startup.
 
+## Protecting project progress
+
+For pending updates follow [Mandatory Project Preservation](migrations/README.md#mandatory-project-preservation).
+The checker captures file and Git state before edits and compares it before
+recording. A conflict blocks completion and leaves evidence in the project.
+The comparison cannot recover lost files. Keep appropriate backups.
+The installer also rejects ambiguous AGENTS.md merges before copying files.
+
 ## Continuing a discussion
 
 The answering agent looks up prior research before analysis and saves new

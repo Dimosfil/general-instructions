@@ -3,6 +3,8 @@ param(
     [string]$SharedLibraryPath = "",
     [string]$SourceRepo = "",
     [string]$SourceCachePath = "",
+    [switch]$BeginUpdate,
+    [hashtable]$ExpectedFiles = @{},
     [switch]$RecordApplied,
     [switch]$VerboseOutput,
     [switch]$Apply
@@ -221,7 +223,34 @@ if (-not (Test-Path -LiteralPath $InstructionKitPath)) {
     exit 1
 }
 
-$kit = Get-Content -LiteralPath $InstructionKitPath -Raw | ConvertFrom-Json
+if (($RecordApplied -and $Apply) -or ($BeginUpdate -and ($RecordApplied -or $Apply)) -or ($ExpectedFiles.Count -and !$BeginUpdate)) {
+    throw 'Use -BeginUpdate separately before migration writes. Only this step accepts -ExpectedFiles.'
+}
+$InstructionKitPath = (Resolve-Path -LiteralPath $InstructionKitPath).Path
+$projectRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $InstructionKitPath))
+$baseline = Join-Path $projectRoot 'tools/summary/gi-update-progress.tmp'
+$unfinished = Test-Path -LiteralPath $baseline
+if ($BeginUpdate -or $RecordApplied) {
+    if ($InstructionKitPath -cne (Join-Path $projectRoot 'tools/project-memory/instruction-kit.json')) {
+        throw 'Expected project-local tools/project-memory/instruction-kit.json.'
+    }
+    foreach ($item in @($projectRoot,(Join-Path $projectRoot 'tools'),(Split-Path $InstructionKitPath),$InstructionKitPath)) {
+        if ((Get-Item -LiteralPath $item -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+            throw "Linked update path: $item"
+        }
+    }
+} elseif ($unfinished) { Write-Host "Unfinished update. Preserve and verify the existing progress baseline: $baseline" }
+
+function Assert-NoInterruptedUpdate {
+    if ($BeginUpdate -or $RecordApplied -or $unfinished) {
+        throw 'No actionable migration batch. Check update policy, version and unfinished project progress before proceeding.'
+    }
+}
+
+$metadataDigest = (Get-FileHash -LiteralPath $InstructionKitPath).Hash
+$jsonOptions = @{}
+if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')) { $jsonOptions.DateKind = 'String' }
+$kit = Get-Content -LiteralPath $InstructionKitPath -Raw | ConvertFrom-Json @jsonOptions
 
 # Policy belongs to metadata, not to whether this helper edits migration files.
 $updatePolicy = if ($kit.PSObject.Properties.Name -contains 'update_check') { $kit.update_check } else { $null }
@@ -235,6 +264,7 @@ function Get-UpdatePolicyBoolean {
 $updateEnabled = Get-UpdatePolicyBoolean 'enabled'
 $autoApply = Get-UpdatePolicyBoolean 'auto_apply_pending_migrations'
 if (-not $updateEnabled) {
+    Assert-NoInterruptedUpdate
     Write-Host "Instruction update check: disabled (evidence: $InstructionKitPath update_check.enabled=false)"
     Write-Host 'Pending instruction migrations: unknown (check explicitly disabled)'
     exit 0
@@ -248,7 +278,6 @@ if ($autoApply) {
     Write-Host "Automatic migration application: disabled (evidence: $InstructionKitPath update_check.auto_apply_pending_migrations=false)"
 }
 
-$projectRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Resolve-Path -LiteralPath $InstructionKitPath).Path))
 $sharedPath = Resolve-SharedLibraryPath -Kit $kit -ExplicitPath $SharedLibraryPath -ExplicitRepo $SourceRepo -CachePath $SourceCachePath -ProjectRoot $projectRoot
 
 $versionFile = Join-Path $sharedPath "VERSION.md"
@@ -303,12 +332,14 @@ Write-Host "Instruction kit: installed=$installedVersion available=$latestVersio
 $versionComparison = $installedVersionValue.CompareTo($acceptedVersion)
 
 if ($versionComparison -eq 0 -and $skippedMigrations.Count -eq 0) {
+    Assert-NoInterruptedUpdate
     Write-Host "Pending instruction migrations: 0"
     exit 0
 }
 
 if ($versionComparison -gt 0) {
     Write-Host "Accepted source is older than the installed instruction kit."
+    Assert-NoInterruptedUpdate
     Write-Host "Pending instruction migrations: 0"
     exit 0
 }
@@ -328,6 +359,7 @@ $pending = @(Get-ChildItem -LiteralPath $migrationsPath -Filter "*.md" |
         @{ Expression = { $_.BaseName } })
 
 if (-not $pending) {
+    Assert-NoInterruptedUpdate
     Write-Host "Pending instruction migrations: 0"
     exit 0
 }
@@ -351,7 +383,19 @@ if ($Apply) {
     exit 1
 }
 
+if ($BeginUpdate -or $RecordApplied) {
+    if (!$autoApply) { throw 'Automatic application disabled. Leave migrations pending.' }
+    $guard = Join-Path $PSScriptRoot '../tools/gi-progress.ps1'
+    if (!(Test-Path -LiteralPath $guard -PathType Leaf)) { throw "Missing GI progress guard: $guard" }
+    . $guard
+    $batch = @($pending | ForEach-Object { $_.Name + ':' + (Get-FileHash -LiteralPath $_.FullName).Hash }) -join '|'
+    $receipt = Protect-GiProgress -Root $projectRoot -Source (Resolve-Path -LiteralPath $sharedPath).Path `
+        -Batch "$installedVersion|$latestVersion|$batch" -Begin:$BeginUpdate -ExpectedFiles $ExpectedFiles
+    if ($BeginUpdate) { exit 0 }
+}
+
 if (-not $RecordApplied) {
+    Write-Host "Before any migration writes run -BeginUpdate with planned GI hashes. Verify preservation through -RecordApplied."
     if ($autoApply) {
         Write-Host "Required agent action: apply pending accepted migrations now, before task-specific work; no additional confirmation is required."
         Write-Host "Migration source: $migrationsPath"
@@ -374,6 +418,15 @@ $allMigrationIds = @(Get-ChildItem -LiteralPath $migrationsPath -Filter "*.md" |
         @{ Expression = { $_ } })
 $latestMigrationId = if ($allMigrationIds.Count -gt 0) { $allMigrationIds[-1] } else { "" }
 
+if ((Get-FileHash -LiteralPath $InstructionKitPath).Hash -cne $metadataDigest) {
+    throw 'Concurrent instruction-kit metadata change. Keep the original progress baseline.'
+}
+# Extend the delivery inventory here. Migration edits must leave metadata untouched.
+if ($kit.PSObject.Properties['copied_files']) {
+    foreach ($plannedPath in $receipt.planned) {
+        if ($plannedPath -cnotin $kit.copied_files) { $kit.copied_files = @($kit.copied_files) + $plannedPath }
+    }
+}
 $kit.instruction_kit_version = $latestVersion
 $migrationState = [pscustomobject][ordered]@{
     schema_version = 2
@@ -386,7 +439,11 @@ if ($kit.PSObject.Properties.Name -contains "applied_migrations") {
     $kit.PSObject.Properties.Remove("applied_migrations")
 }
 $kit | Add-Member -NotePropertyName last_update_check_at -NotePropertyValue (Get-Date -Format "yyyy-MM-ddTHH:mm:ssK") -Force
-$kit | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $InstructionKitPath -Encoding UTF8
+$json = $kit | ConvertTo-Json -Depth 100 -WarningAction Stop
+$temp = "$InstructionKitPath.$([guid]::NewGuid().ToString('N')).tmp"
+[IO.File]::WriteAllText([IO.Path]::GetFullPath($temp, $PWD.Path), $json + [Environment]::NewLine)
+[IO.File]::Move([IO.Path]::GetFullPath($temp,$PWD.Path),[IO.Path]::GetFullPath($InstructionKitPath,$PWD.Path),$true)
+Remove-Item -LiteralPath $receipt.path -ErrorAction Stop
 
 Write-Host "Recorded applied migrations: $($pending.Count)"
 Write-Host "Instruction kit metadata: $InstructionKitPath"

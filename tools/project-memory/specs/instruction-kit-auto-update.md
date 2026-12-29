@@ -57,7 +57,28 @@ decide policy. `patterns/AGENTS_RUNTIME/07-startup.md` owns agent execution.
   No host probing, trust changes, synthetic activation success, or new readiness
   schema is required for metadata recording.
 
+## Project preservation
+
+For each pending batch the checker calls tools/gi-progress.ps1 at -BeginUpdate
+and -RecordApplied. The single-use local receipt binds the project, accepted
+source, versions and migration contents to pre-update file digests, Git HEAD,
+staged entries and exact expected kit hashes. Require unchanged metadata
+until recording. Compare existing, missing and new files, including untracked
+and ignored work. Keep the original receipt on failure. Hashes cannot restore
+contents. See migrations/README.md for boundaries and interruption handling.
+
+Get-GiEntryPlan supplies the same expected bytes to checker and installer.
+Require lossless decoding and keep the original encoding and BOM.
+Only a recognized complete previous GI body can be replaced automatically.
+Keep local lines, preserve a current body with insertions and reject ambiguous
+or modified legacy bodies before writes. An unchanged AGENTS.md is permitted
+when the batch needs no entry update. Installation checks still apply.
+
 ## Verification
+
+tools/test-gi-progress.ps1 exercises the installed checker against a real Git
+index, file losses, local rules and premature recording. Bootstrap exercises
+merging an earlier block with internal project lines and idempotent reinstall.
 
 `tools/test-gi-context-routing.ps1` exercises legacy/default/enabled policy,
 explicit opt-outs with evidence, invalid values, pending action through the

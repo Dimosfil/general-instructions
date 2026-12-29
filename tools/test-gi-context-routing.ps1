@@ -479,6 +479,7 @@ try {
     catch { $missingFailure = $_.ToString() }
     Assert-Contains $missingFailure 'Pending instruction migrations: unknown' 'Missing migration source was reported as zero pending.'
 
+    & $updaterTemplate -InstructionKitPath $v2Path -SharedLibraryPath $v2.Source -BeginUpdate *>&1 | Out-Null
     & $updaterTemplate -InstructionKitPath $v2Path -SharedLibraryPath $v2.Source -RecordApplied *>&1 | Out-Null
     $recorded = Get-Content -LiteralPath $v2Path -Raw | ConvertFrom-Json
     if ($recorded.migration_state.applied_through -ne "2026.09.22.2__pending") {
@@ -511,6 +512,7 @@ try {
     Assert-Contains $recoveryNotice 'Pending instruction migrations: 4' 'Skipped historical migrations and later adapters did not form one pending batch.'
     foreach ($id in $batch) { Assert-Contains $recoveryNotice "- $id" 'Recovery lost a pending migration.' }
     if ([System.IO.File]::ReadAllText($recoveryPath) -cne $beforeRecovery) { throw 'Recovery check prematurely recorded installation or changed runtime evidence.' }
+    & $updaterTemplate -InstructionKitPath $recoveryPath -SharedLibraryPath $recovery.Source -BeginUpdate *>&1 | Out-Null
     & $updaterTemplate -InstructionKitPath $recoveryPath -SharedLibraryPath $recovery.Source -RecordApplied *>&1 | Out-Null
     $recovered = Get-Content -LiteralPath $recoveryPath -Raw | ConvertFrom-Json
     if ($recovered.instruction_kit_version -ne '2026.10.25.2' -or
@@ -554,6 +556,7 @@ try {
     Assert-Contains $semanticOutput "Pending instruction migrations: 1" "Migration ids were not compared by semantic version."
     Assert-Contains $semanticOutput "2026.09.22.10__new" "Semantic migration ordering omitted version .10."
     if ($semanticOutput.Contains("- 2026.09.22.9__old")) { throw "Semantic migration ordering returned version .9 after checkpoint .9." }
+    & $updaterTemplate -InstructionKitPath $semanticMetadataPath -SharedLibraryPath $semanticSource -BeginUpdate *>&1 | Out-Null
     & $updaterTemplate -InstructionKitPath $semanticMetadataPath -SharedLibraryPath $semanticSource -RecordApplied *>&1 | Out-Null
     $semanticRecorded = Get-Content -LiteralPath $semanticMetadataPath -Raw | ConvertFrom-Json
     if ($semanticRecorded.migration_state.applied_through -ne "2026.09.22.10__new") {

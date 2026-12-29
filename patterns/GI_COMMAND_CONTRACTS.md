@@ -308,7 +308,10 @@ blocker. Короткий статус должен явно назвать ко
 правилам, кроме явной команды `gi обновить`.
 
 Если обновления разрешены, вывод помощника со списком миграций передаёт работу
-агенту: сразу применить файлы, проверить, записать metadata и повторить проверку.
+агенту. До первой записи выполнить Mandatory Project Preservation из
+migrations/README.md. Сверить файлы и состояние Git до и после обновления,
+включая локальные правила внутри блока AGENTS.md. При расхождении оставить
+миграцию незавершённой и сохранить исходные данные для сверки.
 Отсутствующий `auto_apply_pending_migrations` означает `true`; дополнительная
 команда или подтверждение не нужны. Сообщать «автоприменение отключено» можно
 только с точным путём metadata, ключом и JSON `false`. Уведомление старого
@@ -1588,6 +1591,7 @@ Only commands in this section are meant to be run literally in PowerShell.
 ```text
 .\tools\check-instruction-kit-updates.ps1
 .\tools\check-instruction-kit-updates.ps1 -VerboseOutput
+.\tools\check-instruction-kit-updates.ps1 -BeginUpdate -ExpectedFiles $plan   # до первой записи
 .\tools\check-instruction-kit-updates.ps1 -RecordApplied   # только после применения и верификации
 ```
 

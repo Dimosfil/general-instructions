@@ -60,6 +60,10 @@
   active immediately. Before the next concrete task in the same chat/session,
   reread the updated local `AGENTS.md` and every routed runtime module needed
   for that task instead of continuing from pre-update context.
+- Before update writes follow Mandatory Project Preservation in the accepted
+  migrations/README.md. Never use an old checker to bypass -BeginUpdate or
+  the -RecordApplied comparison. Keep project progress, including rules
+  inside AGENTS.md blocks. Recheck status before Git finish.
 - Keep `gi обновить` scoped to accepted instruction-kit updates and migrations.
   Do not reinterpret it as a request to push pre-existing local commits, sync a
   feature branch, resume a remembered plan, or perform general Git maintenance.

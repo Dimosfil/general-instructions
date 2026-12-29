@@ -4,6 +4,10 @@ Accepted changes for the shared instruction library.
 
 ## 2026.12.29
 
+- Require before/after preservation checks for migration batches. Protect
+  local instructions inside AGENTS.md during bootstrap and update.
+  Migration `2026.12.29.3__preserve_project_progress`.
+
 - Require research lookup and verified writeback directly in AGENTS.md
   when hooks are absent. Specify PowerShell 7 for manual context loading.
   Migration `2026.12.29.2__analytics_entrypoint`.

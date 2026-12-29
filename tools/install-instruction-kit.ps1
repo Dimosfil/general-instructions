@@ -57,6 +57,7 @@ function Assert-SourceRoot {
         "tools/verify-unity-mcp.mjs",
         "docs/unity-mcp-router.md",
         "tools/get-gi-context.ps1",
+        "tools/gi-progress.ps1",
         ".codex/hooks.json",
         ".opencode/plugins/gi-lifecycle.js",
         "docs/gi-opencode-hooks.md",
@@ -107,23 +108,16 @@ function Copy-MissingFile {
 function Merge-MandatoryContextEntry {
     param([string]$TemplatePath, [string]$DestinationPath)
 
-    $pattern = '(?s)<!--gi-->.*?<!--/gi-->'
-    $templateText = [System.IO.File]::ReadAllText($TemplatePath)
-    $blocks = [regex]::Matches($templateText, $pattern)
-    if ($blocks.Count -ne 1) { throw 'Template must contain exactly one mandatory GI context block.' }
     if ((Get-Item -LiteralPath $DestinationPath).Attributes -band [System.IO.FileAttributes]::ReparsePoint) { throw 'Cannot merge GI context into a linked AGENTS.md without explicit target authorization.' }
-    $reader = [System.IO.StreamReader]::new($DestinationPath, [System.Text.UTF8Encoding]::new($false), $true)
-    try { $existing = $reader.ReadToEnd(); $encoding = $reader.CurrentEncoding }
-    finally { $reader.Dispose() }
-    $newline = if ($existing.Contains("`r`n")) { "`r`n" } else { "`n" }
-    $block = $blocks[0].Value.Replace("`r`n", "`n").Replace("`n", $newline)
-    $owned = [regex]::Matches($existing, $pattern)
-    if ($owned.Count -gt 1) { throw 'Multiple mandatory GI context blocks require a scoped merge.' }
-    $merged = if ($owned.Count -eq 1) {
-        $existing.Remove($owned[0].Index, $owned[0].Length).Insert($owned[0].Index, $block)
-    } else { $existing + $newline + $newline + $block + $newline }
-    if ($merged -ceq $existing) { return $false }
-    [System.IO.File]::WriteAllText($DestinationPath, $merged, $encoding)
+    $plan = Get-GiEntryPlan $DestinationPath $TemplatePath
+    if (!$plan.changed) { return $false }
+    $temp = "$DestinationPath.$([guid]::NewGuid().ToString('N')).tmp"
+    [IO.File]::WriteAllBytes($temp,$plan.bytes)
+    if (![Linq.Enumerable]::SequenceEqual($plan.original,[IO.File]::ReadAllBytes($DestinationPath))) {
+        throw 'AGENTS.md changed during installation. Keep both versions for review.'
+    }
+    [IO.File]::Move($temp,$DestinationPath,$true)
+    if ((Get-FileHash -LiteralPath $DestinationPath).Hash -cne $plan.hash) { throw 'AGENTS.md readback mismatch.' }
     return $true
 }
 
@@ -209,6 +203,16 @@ try {
         throw "The source checkout and target project are the same directory. Use GI start/restore for the general-instructions repository itself."
     }
 
+    . (Join-Path $resolvedSourceRoot 'tools/gi-progress.ps1')
+    $entryPath = Join-Path $resolvedTarget 'AGENTS.md'
+    $entryTemplate = Join-Path $resolvedSourceRoot 'templates/AGENTS.template.md'
+    # Detect conflicts before copying anything. Recheck at write time too.
+    if (Test-Path -LiteralPath $entryPath) {
+        if ((Get-Item -LiteralPath $entryPath -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+            throw 'Cannot merge linked AGENTS.md.'
+        }
+        $null = Get-GiEntryPlan $entryPath $entryTemplate
+    }
     $created = [System.Collections.Generic.List[string]]::new()
     $preserved = [System.Collections.Generic.List[string]]::new()
     $mappings = @(
@@ -236,6 +240,7 @@ try {
         @{ Source = "templates/select-system-language.template.ps1"; Target = "tools/select-system-language.ps1" },
         @{ Source = "templates/select-task-verification.template.ps1"; Target = "tools/select-task-verification.ps1" },
         @{ Source = "templates/verification-preferences.template.json"; Target = "tools/project-memory/verification-preferences.json" },
+        @{ Source = "tools/gi-progress.ps1"; Target = "tools/gi-progress.ps1" },
         @{ Source = "templates/check-instruction-kit-updates.template.ps1"; Target = "tools/check-instruction-kit-updates.ps1" },
         @{ Source = "templates/project-memory-README.template.md"; Target = "tools/project-memory/README.md" },
         @{ Source = "templates/ARCHITECTURE_MIGRATIONS.template.md"; Target = "tools/project-memory/architecture-migrations.md" },

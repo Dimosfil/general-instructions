@@ -82,6 +82,8 @@ try {
         Copy-Item -LiteralPath (Join-Path $repoRoot "migrations/$name.md") -Destination (Join-Path $repairSource "migrations/$name.md")
     }
     [System.IO.File]::WriteAllText((Join-Path $repairSource 'VERSION.md'), 'Current accepted version: `2026.10.25.4`', $utf8)
+    [void][IO.Directory]::CreateDirectory("$repairSource/templates")
+    Copy-Item "$repoRoot/templates/instruction-kit.template.json" "$repairSource/templates"
     $checker = Join-Path $repoRoot 'templates/check-instruction-kit-updates.template.ps1'
     $routePath = Join-Path $project 'config/gi-command-routes.json'
     $modulePath = Join-Path $project 'patterns/AGENTS_RUNTIME/15-final-review.md'
@@ -103,17 +105,26 @@ try {
         $notice = (& $checker -InstructionKitPath $metadataPath -SharedLibraryPath $repairSource *>&1 | Out-String)
         Assert-True ($notice.Contains('Pending instruction migrations: 1') -and $notice.Contains("- $repairId")) 'Forward repair was skipped by an older checkpoint.'
         Assert-True (-not $notice.Contains('- 2026.10.18.1__')) 'Fixture no longer reproduces the historical checkpoint failure.'
-        # Apply the migration delivery contract, preserving unrelated routes/settings.
+        # Prepare exact merged output before editing the project.
+        $plannedRoute = Join-Path $repairSource 'routes.json'
+        $sourceManifest = Get-Content -LiteralPath (Join-Path $repoRoot 'config/gi-command-routes.json') -Raw | ConvertFrom-Json
+        $manifest.routes = @($manifest.routes) + @($sourceManifest.routes | Where-Object { $_.id -eq 'task-verification' })
+        [System.IO.File]::WriteAllText($plannedRoute, ($manifest | ConvertTo-Json -Depth 100), $utf8)
+        $plan = @{
+            'config/gi-command-routes.json' = (Get-FileHash $plannedRoute).Hash
+            'patterns/AGENTS_RUNTIME/15-final-review.md' = (Get-FileHash "$repoRoot/patterns/AGENTS_RUNTIME/15-final-review.md").Hash
+            'tools/select-task-verification.ps1' = (Get-FileHash $selector).Hash
+        }
+        if (!$preferencesBefore) {
+            $plan['tools/project-memory/verification-preferences.json'] = (Get-FileHash "$repoRoot/templates/verification-preferences.template.json").Hash
+        }
+        & $checker -InstructionKitPath $metadataPath -SharedLibraryPath $repairSource -BeginUpdate -ExpectedFiles $plan *> $null
         Copy-Item -LiteralPath (Join-Path $repoRoot 'patterns/AGENTS_RUNTIME/15-final-review.md') -Destination $modulePath
         Copy-Item -LiteralPath $selector -Destination $installedSelector
         if (-not (Test-Path -LiteralPath $installedPath)) {
             Copy-Item -LiteralPath (Join-Path $repoRoot 'templates/verification-preferences.template.json') -Destination $installedPath
         }
-        $sourceManifest = Get-Content -LiteralPath (Join-Path $repoRoot 'config/gi-command-routes.json') -Raw | ConvertFrom-Json
-        $manifest.routes = @($manifest.routes) + @($sourceManifest.routes | Where-Object { $_.id -eq 'task-verification' })
-        [System.IO.File]::WriteAllText($routePath, ($manifest | ConvertTo-Json -Depth 100), $utf8)
-        $metadata.copied_files = @($metadata.copied_files) + $ownedPaths
-        [System.IO.File]::WriteAllText($metadataPath, ($metadata | ConvertTo-Json -Depth 10), $utf8)
+        Copy-Item -LiteralPath $plannedRoute -Destination $routePath
         foreach ($alias in @('ги проверка', 'gi проверка', 'gi verification', 'gi check')) {
             $packet = (& $builder -CommandText $alias -SkipUpdateCheck | Out-String)
             Assert-True ($packet.Contains('GI route: task-verification') -and $packet.Contains('15-final-review.md')) 'Restored command cannot load the delivered review module.'

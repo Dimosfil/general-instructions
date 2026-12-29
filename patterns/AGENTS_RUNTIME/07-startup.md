@@ -40,7 +40,13 @@
   Continue independent work under installed rules. An explicit `gi обновить`
   remains incomplete while application is blocked.
 - Follow the accepted `migrations/README.md` applicability contract, including
-  for historical Verify And Record sections. Merge the ordered batch, including
+  for historical Verify And Record sections. Follow Mandatory Project
+  Preservation before any migration writes. Use the accepted checker with
+  -BeginUpdate and exact planned hashes, then -RecordApplied for the required
+  post-check. Legacy checkers need the accepted source template for both.
+  Keep local rules inside AGENTS.md markers. A failed comparison blocks
+  recording and publication. Preserve the baseline and report drift.
+  Merge the ordered batch, including
   later host adapters. Verify installed files, project-preserving merges, and
   applicable installation checks before `-RecordApplied`. Recheck the version
   and pending count. Missing or conflicting files and failed installation
