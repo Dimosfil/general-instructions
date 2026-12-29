@@ -56,7 +56,10 @@ Follow `patterns/EXTERNAL_DOCUMENTATION_RETRIEVAL.md`.
 
 ## Discussion Handoff
 
-The answering agent writes before final, without waiting for gi summary.
+For research always follow 09-analytics.md before analysis and before final.
+Save findings independently. Research alone does not refresh the handoff.
+Write a handoff for gi summary or a substantive change to ongoing task state
+that needs continuation beyond the research record.
 Compare with the relevant note first. Only save a substantive delta (including
 a rejected hypothesis or a changed open question), even in discussion alone.
 Respect no-save, read-only work, project boundaries and privacy across all

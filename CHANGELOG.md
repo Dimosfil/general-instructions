@@ -2,6 +2,12 @@
 
 Accepted changes for the shared instruction library.
 
+## 2026.12.29
+
+- Retrieve and maintain structured project research independently of chat
+  handoffs. Add the analytics command and bounded catalog lookup.
+  Migration `2026.12.29.1__project_analytics`.
+
 ## 2026.12.28
 
 - Save substantive discussion changes even without code and resume the selected

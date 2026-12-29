@@ -26,8 +26,9 @@ question, command, path, or error that needs project context.
 6. For feature or business-logic work, read the relevant project-memory
    specification or feature workflow contract before editing when one exists.
 7. After meaningful work, write verified durable findings to project memory and
-   update the relevant specification. Write a handoff summary separately automatically for new
-   substantive discussion results per AGENTS_RUNTIME/01-purpose.md.
+   update the relevant specification. Apply AGENTS_RUNTIME/09-analytics.md
+   before and after research even without startup. Maintain a separate task
+   handoff under AGENTS_RUNTIME/01-purpose.md.
    Keep that summary focused on thread substance as a thematic handoff: break
    the thread into meaningful topic sections, list and briefly describe key
    theses under each topic, and add detail only when a complex topic needs it.

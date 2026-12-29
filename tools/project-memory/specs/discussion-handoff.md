@@ -1,7 +1,14 @@
 # Discussion handoff
 
-Checked 2026-12-28. The answering agent applies Discussion Handoff in
-patterns/AGENTS_RUNTIME/01-purpose.md on new substantive discussion state.
+Checked 2026-12-29. Use 01-purpose.md for task continuity and gi summary.
+For ordinary analysis and the analytics route use 09-analytics.md. The agent
+searches the approved project location first and updates the current result,
+dated evidence, change history and catalog only for meaningful changes.
+Lookups and audits are read-only. This alone never changes startup order.
+The builder offers at most 20 matching default catalog lines from a 32768
+character prefix within the section cap, without dereferencing any links.
+The agent checks project conventions, follows relevant authorized evidence
+and handles missing or stale catalog entries. See tools/test-gi-analytics.ps1.
 The mandatory 03 module delivers that trigger through Work, Complete and both
 host adapters. Stop checks cannot infer a decision from a transcript.
 No-save, read-only and unchanged state suppress all handoff writes.

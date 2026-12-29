@@ -109,6 +109,39 @@ function Read-HandoffPrefix($File, [int]$Limit) {
     } finally { $reader.Dispose() }
 }
 
+function Get-AnalyticsContext([string]$Request) {
+    $query = $Request.Trim()
+    if (!$query.StartsWith(':')) {
+        $query = $query -replace '^(сохрани|save|обнови|update|проверь|check|продолжим|continue)(?=$|[\s:=])',''
+    }
+    $query = ($query -replace '^[\s:=]+','').Trim()
+    # Read only the conventional catalog. Project-specific locations and
+    # evidence links require the agent's scope and relevance checks.
+    $path = $projectRoot
+    foreach ($segment in 'docs','analytics','INDEX.md') {
+        $path = Join-Path $path $segment
+        if (!(Test-Path -LiteralPath $path)) {
+            return 'No default catalog. Search approved project locations by topic before concluding.'
+        }
+        $entry = Get-Item -LiteralPath $path -Force
+        if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+            return "Cannot read analytics through filesystem link: $path"
+        }
+    }
+    'Source: docs/analytics/INDEX.md (verify against project conventions and dated records)'
+    $catalog = Read-HandoffPrefix $entry 32768
+    if ($catalog.Length -gt 32768) {
+        'Catalog search limited to 32768 characters. Check omitted entries by targeted search.'
+        $catalog = $catalog.Substring(0,32768)
+    }
+    $rows = @($catalog -split '\r?\n' | Where-Object {
+        $_.Trim() -and (!$query -or $_.IndexOf($query, [StringComparison]::OrdinalIgnoreCase) -ge 0)
+    })
+    if (!$rows.Count) { return 'No catalog match. Search headings and aliases in approved project docs.' }
+    if ($rows.Count -gt 20) { "Showing 20 of $($rows.Count) matching lines." }
+    Limit-ContextText -Text (($rows | Select-Object -First 20) -join [Environment]::NewLine) -Maximum $sectionMaxChars -Label 'analytics catalog'
+}
+
 function Get-HandoffText([string]$Topic) {
     $directory = Join-Path $projectRoot 'tools/summary'
     if (-not (Test-Path -LiteralPath $directory)) { return 'No handoff summary found.' }
@@ -333,6 +366,14 @@ if (-not [string]::IsNullOrWhiteSpace($CommandText)) {
     $routeItems = @(& $resolverPath -CommandText $CommandText *>&1)
     if ($LASTEXITCODE -ne 0) { throw (Convert-ItemsToText -Items $routeItems) }
     $parts.Add((New-ContextSection -Title "GI ROUTE PACKET" -Body (Convert-ItemsToText -Items $routeItems)))
+}
+
+if ($routeId -eq 'analytics') {
+    $alias = [regex]::Match($routeHeader, '(?m)^Matched alias: (.+)$').Groups[1].Value.Trim()
+    $request = ($CommandText.Trim() -replace '\s+', ' ').Substring($alias.Length)
+    try { $analytics = (Get-AnalyticsContext $request) -join [Environment]::NewLine }
+    catch { $analytics = "Cannot read docs/analytics/INDEX.md: $($_.Exception.Message)" }
+    $parts.Add((New-ContextSection -Title 'ANALYTICS CATALOG' -Body $analytics))
 }
 
 if ($routeId -eq "start") {

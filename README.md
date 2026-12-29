@@ -191,7 +191,18 @@ Start with:
 
 ## Continuing a discussion
 
-The answering agent saves new conclusions before final, even without code.
+The answering agent looks up prior research before analysis and saves new
+results without a command or code changes. Use the approved project location,
+defaulting to a topic file and linked catalog in docs/analytics/. Keep dated
+scenarios and corrections. Research alone leaves gi start unchanged.
+
+**ги аналитика** (also **ги анал**, **ги аналит**, **gi analytics**) lists
+topics. Append a topic to read it, or use **ги анал продолжим Расходы** to
+return to its open question. **проверь** audits without editing. **сохрани**
+captures the current analysis and **обнови** compares it with previous work.
+See [Project Analytics](patterns/AGENTS_RUNTIME/09-analytics.md).
+
+Use gi summary to request a separate chat handoff.
 Hooks inject the rule. Stop stays quiet. Keep a descriptive title and lead
 with current evidence and the open question in
 `tools/summary/<topic>_AGENT_WORK_SUMMARY.md`. Reuse timestamped notes.

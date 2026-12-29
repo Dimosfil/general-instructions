@@ -25,8 +25,8 @@
 
 ## Required Discussion Handoff
 
-Before the optional review, apply Discussion Handoff in 01-purpose.md even
-for analysis without code. Check saved conclusions, links, corrections and
+Before optional review apply 09-analytics.md for research even without code
+and Discussion Handoff in 01-purpose.md for separate task continuity. Check saved conclusions, links, corrections and
 open questions against user intent. Report blocked reads or writes. This
 obligation applies with review off and before a successful silent Stop.
 

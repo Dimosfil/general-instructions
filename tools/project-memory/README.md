@@ -3,7 +3,7 @@
 This folder stores concise, implementation-driving project knowledge for AI
 agents.
 
-[Discussion handoff](specs/discussion-handoff.md)
+[Project analytics and discussion handoff](specs/discussion-handoff.md)
 
 Automatic GI updates: [execution contract](specs/instruction-kit-auto-update.md).
 

@@ -393,7 +393,8 @@ Create:
 tools/summary/
 ```
 
-For new substantive results even without code, maintain a concise handoff
+For research follow patterns/AGENTS_RUNTIME/09-analytics.md even without
+code or commands. For task continuity maintain a separate concise handoff
 per Discussion Handoff in patterns/AGENTS_RUNTIME/01-purpose.md. Reuse matching
 timestamped notes or name new ones as follows.
 

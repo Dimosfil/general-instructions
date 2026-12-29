@@ -70,6 +70,7 @@ try {
     Assert-True (@($result.PSObject.Properties).Count -eq 0) 'Service hook intercepted an unrelated tool.'
     $result = Invoke-Hook $event
     Assert-True ($result.hookSpecificOutput.additionalContext.Contains($rules)) 'UserPromptSubmit did not inject the actual mandatory rules.'
+    Assert-True ($rules.Contains('09-analytics.md') -and $rules.Contains('search prior research')) 'Missing research retrieval before analysis.'
     Assert-True ($rules.Contains('automatically save') -and $rules.Contains('no-save and project scope') -and
         $rules.Contains('-CommandText even with active hooks')) 'Missing discussion handoff in hook input.'
     if ($IsWindows) {

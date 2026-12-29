@@ -107,13 +107,13 @@
 
 ## Discussion Handoff
 
-- Before final, even without code or optional review, automatically save
-  substantive new findings, corrections, tested hypotheses, decisions or
-  useful open questions per 01-purpose.md (Discussion Handoff). Respect
-  no-save and project scope. Never touch notes for greetings, repeats or
-  restore alone. Report the specific access failure.
-- For GI starts pass the exact command to tools/get-gi-context.ps1
-  -CommandText even with active hooks. Resume the selected open question.
+- Before any analysis, even without GI commands, load 09-analytics.md
+  and search prior research. Before final, even without code or optional
+  review, automatically save new research in project docs independently
+  of handoffs. For handoffs follow 01-purpose.md. Respect no-save and project scope.
+  Skip greetings, repeats and restore alone. Report access failures.
+- For GI starts and analytics pass the exact command to tools/get-gi-context.ps1
+  -CommandText even with active hooks. Resume only when requested.
 
 ## Final Response
 

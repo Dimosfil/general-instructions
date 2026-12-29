@@ -31,7 +31,8 @@ script path.
 | `gi ошибка фикс`, `ги ошибка фикс`, `gi error fix` | Repair an accepted GI rule problem end to end. |
 | `gi init <source>`, `инит <source>` | Bootstrap GI instructions from the canonical repository or a local checkout. |
 | `gi start`, `ги старт`, `gi restore` | Resume latest discussion or a topic, e.g. `ги старт, продолжим А`. |
-| `gi summary`, `gi саммари` | Request the same thematic handoff explicitly. |
+| `ги аналитика`, `ги аналит`, `ги анал`, `gi analytics` | List research or append a topic. Use сохрани/save, обнови/update, проверь/check, продолжим/continue before a topic. |
+| `gi summary`, `gi саммари` | Save a separate chat handoff. |
 | `gi language`, `gi язык`, `ги язык` | Configure project, commit, and task language choices. |
 | `gi project language`, `gi проект язык` | Configure project working-environment languages. |
 | `gi commit language`, `gi коммит язык` | Configure commit-message languages. |

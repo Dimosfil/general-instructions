@@ -391,7 +391,8 @@ or:
   automatic commit/push step after a successful GI update; it does not block
   checking or applying instruction-kit file updates.
 - Apply Discussion Handoff in patterns/AGENTS_RUNTIME/01-purpose.md
-  automatically for substantive changes, including discussion without code.
+  for task continuity. Apply 09-analytics.md before and after research even
+  without commands or code. Keep research independent of handoff timestamps.
   Follow 07-startup.md for topic selection even with active hooks.
 - Treat `gi саммари` and `gi summary` as requests to write a handoff summary
   file under `tools/summary/`, not only as requests to summarize in chat.

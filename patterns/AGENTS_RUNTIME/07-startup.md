@@ -74,6 +74,7 @@
 - Prefer latest explicit user statements and dated corrections over stale
   plans. Cite source and date for changing figures. Briefly resume at the
   last open question with basis and assumptions. Ask for direction if none.
+  For research follow 09-analytics.md even when no handoff exists.
   Plans, outgoing commits and questions grant no permission to act.
 - Derive the goal and observable completion criteria from the current task.
   Clarify material unknowns while continuing independent work. For a genuinely

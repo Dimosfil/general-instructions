@@ -419,6 +419,17 @@
       ]
     },
     {
+      "id": "analytics",
+      "aliases": [
+        "ги аналитика", "ги аналит", "ги анал",
+        "gi аналитика", "gi аналит", "gi анал", "gi analytics"
+      ],
+      "contract": "Retrieve project research. List, look up, check or resume read-only. Save or update substantive results under the project analytics rules.",
+      "context_files": [
+        "patterns/AGENTS_RUNTIME/09-analytics.md"
+      ]
+    },
+    {
       "id": "summary",
       "aliases": [
         "gi summary",

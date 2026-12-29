@@ -1,5 +1,5 @@
 {
-  "instruction_kit_version": "2026.12.28.3",
+  "instruction_kit_version": "2026.12.29.1",
   "source": "https://github.com/Dimosfil/general-instructions.git",
   "installed_at": "2026-06-11",
   "unity_mcp": {
@@ -40,6 +40,7 @@
     "patterns/AGENTS_RUNTIME/08-config-service.md",
     "patterns/AGENTS_RUNTIME/08-sprint.md",
     "patterns/AGENTS_RUNTIME/08-task-manager.md",
+    "patterns/AGENTS_RUNTIME/09-analytics.md",
     "patterns/AGENTS_RUNTIME/09-build-and-install.md",
     "patterns/AGENTS_RUNTIME/09-deploy-gateway.md",
     "patterns/AGENTS_RUNTIME/09-ftp.md",
@@ -114,9 +115,9 @@
   ],
   "migration_state": {
     "schema_version": 2,
-    "applied_through": "2026.12.28.3__discussion_handoff",
+    "applied_through": "2026.12.29.1__project_analytics",
     "additional_applied_migrations": [],
     "skipped_migrations": []
   },
-  "last_update_check_at": "2026-12-29T02:00:18+03:00"
+  "last_update_check_at": "2026-12-29T03:57:16+03:00"
 }
