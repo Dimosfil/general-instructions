@@ -612,6 +612,10 @@ try {
     }
     foreach ($phase in @('Work', 'Complete')) {
         $phasePacket = (& $builderPath -Phase $phase -SkipUpdateCheck | Out-String).Replace("`r`n", "`n")
+        foreach ($needle in @('only the built-in browser by default', 'directly without desktop discovery',
+                'explicitly requests that specific browser by name', 'general desktop consent or a generic yes')) {
+            Assert-Contains $phasePacket $needle "$phase lost browser selection guidance: $needle"
+        }
         Assert-Contains $phasePacket $mandatoryRules "Phase $phase omitted mandatory rules."
         Assert-Contains $phasePacket "MANDATORY TASK RULES ($phase)" 'Missing phase identity.'
         if ($phasePacket.TrimEnd().Length -gt $budgets.mandatory_hook_max_chars) { throw "$phase hook payload exceeds its cap." }

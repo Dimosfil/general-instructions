@@ -4,6 +4,10 @@ Accepted changes for the shared instruction library.
 
 ## 2026.12.29
 
+- Default to the built-in browser only. External browsers require the
+  user's explicit choice by name for the task.
+  Migration `2026.12.29.4__built_in_browser_default`.
+
 - Require before/after preservation checks for migration batches. Protect
   local instructions inside AGENTS.md during bootstrap and update.
   Migration `2026.12.29.3__preserve_project_progress`.

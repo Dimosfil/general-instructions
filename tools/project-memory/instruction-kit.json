@@ -1,5 +1,5 @@
 {
-  "instruction_kit_version": "2026.12.29.3",
+  "instruction_kit_version": "2026.12.29.4",
   "source": "https://github.com/Dimosfil/general-instructions.git",
   "installed_at": "2026-06-11",
   "unity_mcp": {
@@ -116,7 +116,7 @@
   ],
   "migration_state": {
     "schema_version": 2,
-    "applied_through": "2026.12.29.3__preserve_project_progress",
+    "applied_through": "2026.12.29.4__built_in_browser_default",
     "additional_applied_migrations": [],
     "skipped_migrations": []
   },
